@@ -66,10 +66,10 @@
         }
 
         .blueprint-grid-light {
-            background-size: 48px 48px;
+            background-size: 40px 40px;
             background-image: 
-                linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+                linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
         }
 
         /* =========================================================
@@ -359,11 +359,11 @@
     <!-- =========================================================
          القسم الأول: الواجهة الرئيسية + VSL + Chronometer + عن الدورة
          ========================================================= -->
-    <section class="relative bg-gradient-to-b from-[#F4FAFF] via-[#EBF6FF]/70 to-white overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-blue-100">
-        <!-- خلفيات هندسية وإضاءة زرقاء ناعمة وخفيفة -->
-        <div class="absolute inset-0 blueprint-grid-light opacity-50 pointer-events-none"></div>
-        <div class="absolute top-0 inset-x-0 h-[340px] bg-[radial-gradient(ellipse_80%_60%_at_50%_15%,rgba(186,230,253,0.45),transparent)] pointer-events-none"></div>
-        <div class="absolute top-[240px] inset-x-0 h-[280px] bg-[radial-gradient(ellipse_90%_50%_at_50%_50%,rgba(224,242,254,0.65),transparent)] pointer-events-none"></div>
+    <section class="relative bg-white overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-blue-100">
+        <!-- خلفية هندسية زرقاء خفيفة وهالات ضوئية ناعمة على الخلفية البيضاء -->
+        <div class="absolute inset-0 blueprint-grid-light pointer-events-none"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-[340px] rounded-full bg-royal-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-[250px] inset-x-0 h-[280px] bg-[radial-gradient(ellipse_90%_50%_at_50%_50%,rgba(224,242,254,0.45),transparent)] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
@@ -373,11 +373,11 @@
                     <span class="w-5 h-5 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                         <i data-lucide="compass" class="w-3.5 h-3.5"></i>
                     </span>
-                    <span>دورة التخطيط الاستراتيجي الشخصي — ويبينار مجاني</span>
+                    <span>ويبينار مجاني — أكاديمية إكسيلانس</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-navy-950">
-                    <span class="block text-royal-600 mb-3">دورة التخطيط الاستراتيجي الشخصي</span>
+                    <span class="block text-royal-600 mb-3">كيف نحول أفكارنا إلى مشاريع ناجحة</span>
                     <span class="relative inline-block text-2xl sm:text-4xl lg:text-5xl text-navy-950 pb-2">
                         مجانية 100%
                         <span class="absolute bottom-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-400 rounded-full"></span>
@@ -385,41 +385,100 @@
                 </h1>
 
                 <p class="mt-5 text-lg sm:text-2xl font-bold text-slate-600">
-                    — من اكتشاف الذات إلى تصميم المستقبل
+                    — من عالم التفكير إلى عالم القيادة
                 </p>
 
                 <p class="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                    برنامج تدريبي عملي يساعدك على اكتشاف ذاتك، وبناء رؤيتك الشخصية والمهنية، وتطوير مهاراتك القيادية، وتحويل أهدافك إلى خطة عملية قابلة للتفيذ والقياس.
+                    برنامج تدريبي عملي يساعدك على اكتشاف ذاتك، وبناء رؤيتك الشخصية والمهنية، وتطوير مهاراتك القيادية، وتحويل أهدافك إلى خطة عملية قابلة للتنفيذ والقياس.
                 </p>
 
-                <!-- مشغل الفيديو التعريفي VSL -->
-                <div class="mt-8 sm:mt-10 max-w-3xl mx-auto">
-                    <div id="vslWrapper" class="relative rounded-3xl overflow-hidden bg-navy-950 border-2 border-blue-200 shadow-[0_20px_50px_-12px_rgba(4,18,43,0.28)] aspect-video group cursor-pointer" onclick="playVSL()">
-                        <div id="vslCover" class="absolute inset-0 bg-gradient-to-tr from-navy-950 via-navy-900 to-royal-800/80 flex flex-col items-center justify-center p-6 sm:p-10 text-center transition-opacity duration-500">
-                            <div class="absolute inset-0 blueprint-grid-dark opacity-45 pointer-events-none"></div>
+                <!-- بطاقة التحول الاستراتيجي التفاعلية (بديل احترافي لمكان الفيديو) -->
+                <div class="mt-8 sm:mt-10 max-w-4xl mx-auto">
+                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 border-2 border-royal-400/60 shadow-[0_20px_50px_-12px_rgba(4,18,43,0.3)] p-5 sm:p-8 text-right">
+                        <div class="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none"></div>
+                        <div class="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-royal-500/20 blur-3xl pointer-events-none"></div>
 
-                            <button type="button" aria-label="تشغيل الفيديو التعريفي" class="vsl-play-btn relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-royal-500 text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shrink-0 shadow-xl">
-                                <i data-lucide="play" class="w-7 h-7 sm:w-9 sm:h-9 fill-current text-white translate-x-[-2px]"></i>
-                            </button>
-
-                            <h3 class="relative z-10 text-lg sm:text-2xl font-extrabold text-white max-w-lg leading-snug">
-                                شاهد الفيديو التعريفي لبرنامج <span class="text-royal-400">هندسة الحياة</span>
-                            </h3>
-                            <p class="relative z-10 text-xs sm:text-sm text-blue-200/90 mt-2 font-medium">
-                                تقديم المدرب أحمد رجوح — Excellence Academy
-                            </p>
+                        <!-- رأس البطاقة -->
+                        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-royal-500/20 border border-royal-400/50 text-royal-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="text-xs sm:text-sm font-extrabold text-white block">رحلة التحول في هذا اللقاء المباشر</span>
+                                    <span class="text-[11px] text-royal-300 block">من فكرة في ذهنك إلى مشروع وخطة حياة واضحة</span>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-royal-500/20 border border-royal-400/40 text-royal-300 text-xs font-bold">
+                                تطبيق مباشر 100%
+                            </span>
                         </div>
 
-                        <!-- مساحة عرض الفيديو التعريفي (ضع ملف الفيديو باسم vsl.mp4 بجانب ملف index.html) -->
-                        <div id="vslPlayerArea" class="hidden absolute inset-0 bg-navy-950 flex-col items-center justify-center">
-                            <video id="vslVideoElement" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata">
-                                <source src="vsl.mp4" type="video/mp4">
-                                متصفحك لا يدعم تشغيل الفيديو المباشر.
-                            </video>
-                            <button type="button" onclick="resetVSL(event)" class="absolute top-3 left-3 z-20 px-3.5 py-1.5 rounded-full bg-navy-950/80 hover:bg-navy-900 border border-blue-400/40 text-xs font-bold text-white backdrop-blur-md transition flex items-center gap-1.5">
-                                <i data-lucide="x" class="w-3.5 h-3.5 text-royal-400"></i>
-                                <span>إغلاق الفيديو</span>
-                            </button>
+                        <!-- مقارنة: قبل اللقاء VS بعد اللقاء -->
+                        <div class="relative z-10 grid md:grid-cols-2 gap-4 sm:gap-5">
+                            <!-- قبل اللقاء -->
+                            <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5">
+                                <div class="flex items-center gap-2 text-slate-300 font-bold text-xs sm:text-sm mb-3">
+                                    <span class="w-6 h-6 rounded-full bg-slate-500/20 text-slate-300 flex items-center justify-center shrink-0">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                    <span>قبل تطبيق المنهجية (عالم التفكير)</span>
+                                </div>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300/90">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                                        <span>أفكار وطموحات كثيرة مبعثرة بلا خطة تنفيذ</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                                        <span>تأجيل مستمر للأهداف بسبب ضغط المهام اليومية</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+                                        <span>حيرة في تحديد الأولويات ونقطة الانطلاق الصحيحة</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- بعد اللقاء -->
+                            <div class="rounded-2xl bg-gradient-to-br from-royal-600/25 to-royal-500/10 border border-royal-400/50 p-4 sm:p-5 shadow-[0_0_25px_rgba(14,165,233,0.15)]">
+                                <div class="flex items-center gap-2 text-royal-300 font-extrabold text-xs sm:text-sm mb-3">
+                                    <span class="w-6 h-6 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                    </span>
+                                    <span>بعد اللقاء المباشر (عالم القيادة)</span>
+                                </div>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-white font-medium">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
+                                        <span>رؤية شخصية ومهنية واضحة ومكتوبة بدقة</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
+                                        <span>خطة عمل تنفيذية لـ 90 يومًا قابلة للقياس</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
+                                        <span>أدوات عملية لتحويل أفكارك إلى مشاريع ناجحة</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- شريط الركائز الثلاث السفلية -->
+                        <div class="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-4 text-center">
+                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">1. تشخيص</span>
+                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">عجلة الحياة والواقع</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">2. تصميم</span>
+                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">الرؤية والأولويات</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">3. تنفيذ</span>
+                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">خطة 90 يومًا</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1013,8 +1072,8 @@
     <!-- =========================================================
          القسم الخامس: تعرّف على المدرب + آراء المشاركين في دوراتنا
          ========================================================= -->
-    <section id="instructor" class="py-20 sm:py-24 bg-blue-50/30 border-b border-blue-100 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
+    <section id="instructor" class="py-20 sm:py-24 bg-blue-50/40 blueprint-grid-light border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
             
             <!-- أولاً: تعرّف على المدرب (بطاقة تعريفية احترافية مطابقة للصورة) -->
             <div class="reveal">
@@ -1165,119 +1224,89 @@
                 </div>
 
                 <!-- =========================================================
-                     حاوية السلايدر التفاعلية (10 أماكن لصور آراء المشاركين)
+                     حاوية السلايدر التفاعلية (الصور تظهر مباشرة بالكامل دون مربعات إضافية)
                      ملاحظة: ضع صورك داخل مجلد testimonials بجانب index.html بالأسماء من 1.jpg إلى 10.jpg
                      ========================================================= -->
-                <div id="testimonialsTrack" class="relative max-w-5xl mx-auto h-[340px] sm:h-[430px] flex items-center justify-center overflow-hidden select-none">
+                <div id="testimonialsTrack" class="relative max-w-5xl mx-auto h-[350px] sm:h-[450px] flex items-center justify-center overflow-hidden select-none">
                     
                     <!-- صورة التعليق 1 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/1.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+1';"
                              alt="رأي مشارك في الدورة 1"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 01 — دفعة التخطيط الشخصي</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 2 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/2.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+2';"
                              alt="رأي مشارك في الدورة 2"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 02 — برنامج هندسة الحياة</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 3 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/3.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+3';"
                              alt="رأي مشارك في الدورة 3"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 03 — ورشة بناء الرؤية</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 4 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/4.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/7DD3FC?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+4';"
                              alt="رأي مشارك في الدورة 4"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 04 — التخطيط الاستراتيجي</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 5 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/5.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+5';"
                              alt="رأي مشارك في الدورة 5"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 05 — دفعة التخطيط الشخصي</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 6 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/6.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+6';"
                              alt="رأي مشارك في الدورة 6"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 06 — برنامج هندسة الحياة</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 7 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/7.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+7';"
                              alt="رأي مشارك في الدورة 7"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 07 — ورشة تحديد الأولويات</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 8 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/8.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+8';"
                              alt="رأي مشارك في الدورة 8"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 08 — التخطيط الاستراتيجي</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 9 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/9.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+9';"
                              alt="رأي مشارك في الدورة 9"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 09 — برنامج هندسة الحياة</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                     <!-- صورة التعليق 10 -->
-                    <div class="testimonial-slide w-[260px] sm:w-[340px] rounded-3xl overflow-hidden bg-white border-2 border-blue-200 p-2.5">
+                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/10.jpg"
                              onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/7DD3FC?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+10';"
                              alt="رأي مشارك في الدورة 10"
-                             class="w-full h-[270px] sm:h-[350px] object-cover rounded-2xl pointer-events-none">
-                        <div class="pt-2.5 pb-1 text-center">
-                            <span class="text-xs font-bold text-royal-600">تقييم مشارك 10 — دفعة التخطيط الشخصي</span>
-                        </div>
+                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                 </div>
@@ -1303,7 +1332,8 @@
     <!-- =========================================================
          القسم السادس: الدعوة الختامية المتوهجة (خلفية بيضاء نظيفة)
          ========================================================= -->
-    <section class="py-20 sm:py-24 bg-gradient-to-b from-blue-50/70 to-white text-navy-950 relative overflow-hidden border-t border-blue-100">
+    <section class="py-20 sm:py-24 bg-gradient-to-b from-white via-blue-50/50 to-white text-navy-950 relative overflow-hidden border-t border-blue-100">
+        <div class="absolute inset-0 blueprint-grid-light pointer-events-none"></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-7 reveal">
             <h2 class="text-2xl sm:text-5xl font-extrabold leading-tight text-navy-950">
                 سجّل الآن وابدأ رحلة التخطيط لحياتك!
@@ -1706,57 +1736,24 @@
 
         document.querySelectorAll('.reveal, .text-animate').forEach(el => revealObserver.observe(el));
 
-        function playVSL() {
-            const cover = document.getElementById('vslCover');
-            const player = document.getElementById('vslPlayerArea');
-            const video = document.getElementById('vslVideoElement');
-            if (cover && player) {
-                cover.classList.add('hidden');
-                player.classList.remove('hidden');
-                player.classList.add('flex');
-                if (video) {
-                    video.play().catch(() => {});
-                }
-            }
-        }
-
-        function resetVSL(e) {
-            if (e) e.stopPropagation();
-            const cover = document.getElementById('vslCover');
-            const player = document.getElementById('vslPlayerArea');
-            const video = document.getElementById('vslVideoElement');
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
-            if (cover && player) {
-                player.classList.add('hidden');
-                player.classList.remove('flex');
-                cover.classList.remove('hidden');
-            }
-        }
-
         function getNextSundayTarget() {
             const now = new Date();
             const target = new Date(now);
             const day = now.getDay();
-            let daysUntilSunday = (7 - day) % 7;
-            target.setDate(now.getDate() + daysUntilSunday);
+            const daysUntilSunday = (7 - day) % 7;
+            target.setDate(now.getDate() + (daysUntilSunday === 0 && now.getHours() >= 20 ? 7 : daysUntilSunday));
             target.setHours(20, 0, 0, 0);
-            if (target <= now) {
-                target.setDate(target.getDate() + 7);
-            }
             return target;
         }
 
         const targetDate = getNextSundayTarget();
-        const circumference = 2 * Math.PI * 42;
+        const TOTAL_CIRCLE = 263.89;
 
-        function setRingProgress(ringId, value, max) {
-            const ring = document.getElementById(ringId);
+        function setRingProgress(id, value, max) {
+            const ring = document.getElementById(id);
             if (!ring) return;
             const ratio = Math.max(0, Math.min(1, value / max));
-            ring.style.strokeDashoffset = circumference * (1 - ratio);
+            ring.style.strokeDashoffset = TOTAL_CIRCLE * (1 - ratio);
         }
 
         function updateDigit(id, newVal) {
@@ -1772,13 +1769,12 @@
         }
 
         function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = Math.max(0, targetDate.getTime() - now);
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            const now = new Date();
+            const diff = Math.max(0, targetDate - now);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
 
             updateDigit('cd-days', days);
             updateDigit('cd-hours', hours);
@@ -1794,30 +1790,26 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // =========================================================
-        // الأنابيب العمودية التي تتعبأ أثناء التمرير بجانب القوائم
-        // =========================================================
+        // تحديث الأنابيب التفاعلية أثناء التمرير
         function updateScrollPipes() {
             const wrappers = document.querySelectorAll('.scroll-pipe-wrapper');
-            const triggerLine = window.innerHeight * 0.65;
+            const triggerPoint = window.innerHeight * 0.72;
 
             wrappers.forEach(wrapper => {
                 const fill = wrapper.querySelector('.scroll-pipe-fill');
                 const items = wrapper.querySelectorAll('.pipe-item');
-                if (!fill || items.length === 0) return;
-
                 const rect = wrapper.getBoundingClientRect();
                 const totalHeight = rect.height;
-                if (totalHeight <= 0) return;
 
-                const passed = triggerLine - rect.top;
-                const progress = Math.max(0, Math.min(1, passed / totalHeight));
-                fill.style.height = (progress * 100) + '%';
+                if (totalHeight > 0 && fill) {
+                    const scrolled = triggerPoint - rect.top;
+                    const percent = Math.max(0, Math.min(100, (scrolled / totalHeight) * 100));
+                    fill.style.height = percent + '%';
+                }
 
                 items.forEach(item => {
                     const itemRect = item.getBoundingClientRect();
-                    const itemCenter = itemRect.top + itemRect.height * 0.45;
-                    if (itemCenter <= triggerLine) {
+                    if (itemRect.top + itemRect.height * 0.4 <= triggerPoint) {
                         item.classList.add('pipe-item-passed');
                     } else {
                         item.classList.remove('pipe-item-passed');
@@ -1830,74 +1822,48 @@
         window.addEventListener('resize', updateScrollPipes);
         updateScrollPipes();
 
-        // =========================================================
-        // التشخيص التفاعلي لبطاقات "هل أنت من الأشخاص الذين..."
-        // =========================================================
+        // تشخيص الواقع التفاعلي
         function toggleChallengeCard(card) {
-            if (!card) return;
-            const isSelected = card.classList.toggle('challenge-selected');
+            card.classList.toggle('selected-challenge');
             const badge = card.querySelector('.check-badge');
             const circle = card.querySelector('.check-circle');
 
-            if (isSelected) {
+            if (card.classList.contains('selected-challenge')) {
                 card.classList.add('border-royal-500', 'bg-blue-50/40');
-                card.classList.remove('border-blue-100', 'bg-white');
                 if (badge) {
-                    badge.classList.remove('bg-slate-100', 'text-slate-500', 'border-slate-200');
-                    badge.classList.add('bg-royal-500', 'text-white', 'border-royal-500');
+                    badge.className = 'check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-royal-500 text-white border border-royal-500 transition-all';
                 }
                 if (circle) {
-                    circle.classList.remove('border-slate-400');
-                    circle.classList.add('border-white', 'bg-white');
-                    circle.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-royal-600 block"></span>';
+                    circle.innerHTML = '✓';
+                    circle.className = 'check-circle w-3.5 h-3.5 rounded-full bg-white text-royal-600 text-[10px] font-extrabold flex items-center justify-center';
                 }
             } else {
                 card.classList.remove('border-royal-500', 'bg-blue-50/40');
-                card.classList.add('border-blue-100', 'bg-white');
                 if (badge) {
-                    badge.classList.add('bg-slate-100', 'text-slate-500', 'border-slate-200');
-                    badge.classList.remove('bg-royal-500', 'text-white', 'border-royal-500');
+                    badge.className = 'check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all';
                 }
                 if (circle) {
-                    circle.classList.add('border-slate-400');
-                    circle.classList.remove('border-white', 'bg-white');
                     circle.innerHTML = '';
+                    circle.className = 'check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center';
                 }
             }
 
-            const selectedCount = document.querySelectorAll('.challenge-card.challenge-selected').length;
+            const selectedCount = document.querySelectorAll('.challenge-card.selected-challenge').length;
             const statusPill = document.getElementById('diagnosisStatusPill');
             const feedbackText = document.getElementById('diagnosisFeedbackText');
 
-            if (statusPill && feedbackText) {
-                if (selectedCount === 0) {
-                    statusPill.textContent = 'نقطة التحول';
-                    feedbackText.innerHTML = 'المشكلة غالبًا ليست في نقص القدرات، بل في غياب <strong class="text-royal-400">الخطة الشخصية الواضحة</strong>. وهذا بالضبط ما سنعمل عليه معًا.';
-                } else {
-                    statusPill.textContent = `تم تحديد ${selectedCount} من 5 تحديات`;
-                    feedbackText.innerHTML = `لقد حددت <strong class="text-royal-400">${selectedCount} تحديات</strong> تعيشها حاليًا؛ وهذا يؤكد أن هذا الويبينار صُمم خصيصًا ليمنحك خطة عملية تتجاوز بها هذه العقبات.`;
-                }
+            if (selectedCount > 0 && statusPill && feedbackText) {
+                statusPill.textContent = `اخترت ${selectedCount} من 5`;
+                feedbackText.innerHTML = `وجود <strong class="text-royal-400">${selectedCount} تحديات</strong> من هذه القائمة يعني أن هذا اللقاء صُمم خصيصًا ليمنحك الخارطة العملية لتجاوزها.`;
+            } else if (statusPill && feedbackText) {
+                statusPill.textContent = 'نقطة التحول';
+                feedbackText.innerHTML = 'المشكلة غالبًا ليست في نقص القدرات، بل في غياب <strong class="text-royal-400">الخطة الشخصية الواضحة</strong>. وهذا بالضبط ما سنعمل عليه معًا.';
             }
         }
 
-        // =========================================================
-        // نظام توليد وحفظ بطاقة التسجيل الرسمية (VIP Pass) في الهاتف
-        // =========================================================
-        let currentRegistrantName = 'مشارك متميز';
-        let currentTicketCode = 'EA-' + Math.floor(100000 + Math.random() * 900000);
+        // توليد بطاقة التسجيل VIP Pass
         let generatedTicketDataUrl = '';
-
-        function prepareRegistrationTicket(name) {
-            currentRegistrantName = name || 'مشارك متميز';
-            currentTicketCode = 'EA-' + Math.floor(100000 + Math.random() * 900000);
-            generatedTicketDataUrl = '';
-            const idEl = document.getElementById('ticketIdPreview');
-            if (idEl) idEl.textContent = `ID: #${currentTicketCode}`;
-            const badge = document.getElementById('ticketSavedBadge');
-            if (badge) badge.classList.add('hidden');
-            const btnText = document.getElementById('claimTicketBtnText');
-            if (btnText) btnText.textContent = 'استلام بطاقة التسجيل';
-        }
+        let currentTicketCode = 'EA-2026';
 
         function drawRoundedRect(ctx, x, y, width, height, radius) {
             ctx.beginPath();
@@ -1913,246 +1879,171 @@
             ctx.closePath();
         }
 
-        function buildRegistrationCardDataUrl() {
+        function prepareRegistrationTicket(participantName) {
+            currentTicketCode = 'EA-' + Math.floor(100000 + Math.random() * 900000);
+            const idPreview = document.getElementById('ticketIdPreview');
+            if (idPreview) idPreview.textContent = 'ID: #' + currentTicketCode;
+
             const canvas = document.createElement('canvas');
             canvas.width = 1080;
-            canvas.height = 680;
+            canvas.height = 640;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return '';
 
-            // 1. خلفية البطاقة الكحلية الفاخرة
+            // خلفية البطاقة الكحلية الفاخرة
             const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             bgGrad.addColorStop(0, '#04122B');
-            bgGrad.addColorStop(0.55, '#071E46');
-            bgGrad.addColorStop(1, '#031534');
+            bgGrad.addColorStop(0.5, '#071E46');
+            bgGrad.addColorStop(1, '#04122B');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // شبكة هندسية خفيفة
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
             ctx.lineWidth = 1;
-            for (let x = 0; x <= canvas.width; x += 48) {
+            for (let x = 0; x < canvas.width; x += 45) {
                 ctx.beginPath();
                 ctx.moveTo(x, 0);
                 ctx.lineTo(x, canvas.height);
                 ctx.stroke();
             }
-            for (let y = 0; y <= canvas.height; y += 48) {
+            for (let y = 0; y < canvas.height; y += 45) {
                 ctx.beginPath();
                 ctx.moveTo(0, y);
                 ctx.lineTo(canvas.width, y);
                 ctx.stroke();
             }
 
-            // هالة إضاءة زرقاء ناعمة
-            const glow = ctx.createRadialGradient(860, 120, 20, 860, 120, 420);
-            glow.addColorStop(0, 'rgba(14, 165, 233, 0.28)');
-            glow.addColorStop(1, 'rgba(14, 165, 233, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // 2. الإطار الخارجي المتوهج للبطاقة
+            // إطار خارجي مضيء
+            drawRoundedRect(ctx, 28, 28, canvas.width - 56, canvas.height - 56, 32);
             ctx.strokeStyle = '#38BDF8';
-            ctx.lineWidth = 4;
-            drawRoundedRect(ctx, 24, 24, canvas.width - 48, canvas.height - 48, 32);
+            ctx.lineWidth = 3;
             ctx.stroke();
 
-            // خط فاصل عمودي للتذكرة على اليسار
-            ctx.save();
-            ctx.setLineDash([10, 10]);
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(310, 48);
-            ctx.lineTo(310, canvas.height - 95);
-            ctx.stroke();
-            ctx.restore();
-
-            // 3. القسم الأيمن: تفاصيل الأكاديمية والبرنامج والمشارك
-            ctx.textAlign = 'right';
-
+            // الشريط العلوي للبطاقة
             ctx.fillStyle = '#38BDF8';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('EXCELLENCE ACADEMY', 1015, 86);
-
-            ctx.fillStyle = '#BAE6FD';
-            ctx.font = '600 20px sans-serif';
-            ctx.fillText('أكاديمية إكسيلانس للتدريب والتعليم', 1015, 116);
+            ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('EXCELLENCE ACADEMY • VIP PASS', 64, 88);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 40px sans-serif';
-            ctx.fillText('دورة التخطيط الاستراتيجي الشخصي', 1015, 190);
+            ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('أكاديمية إكسيلانس للتدريب والتعليم', canvas.width - 64, 88);
 
-            ctx.fillStyle = '#38BDF8';
-            ctx.font = 'bold 30px sans-serif';
-            ctx.fillText('برنامج هندسة الحياة — مجانية 100%', 1015, 236);
+            // خط فاصل
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
+            ctx.beginPath();
+            ctx.moveTo(64, 118);
+            ctx.lineTo(canvas.width - 64, 118);
+            ctx.stroke();
 
-            // صندوق اسم المشارك
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-            drawRoundedRect(ctx, 355, 275, 660, 115, 20);
+            // عنوان الدورة
+            ctx.fillStyle = '#7DD3FC';
+            ctx.font = 'bold 26px "IBM Plex Sans Arabic", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('بطاقة حضور رسمية — ويبينار مجاني 100%', canvas.width / 2, 175);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 42px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText('كيف نحول أفكارنا إلى مشاريع ناجحة', canvas.width / 2, 235);
+
+            // مربع اسم المشترك
+            drawRoundedRect(ctx, 140, 275, canvas.width - 280, 125, 24);
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+            ctx.lineWidth = 2;
             ctx.stroke();
 
             ctx.fillStyle = '#7DD3FC';
-            ctx.font = '600 18px sans-serif';
-            ctx.fillText('بطاقة حضور رسمية باسم:', 990, 313);
+            ctx.font = 'bold 20px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText('المشارك(ة):', canvas.width / 2, 318);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 34px sans-serif';
-            ctx.fillText(currentRegistrantName, 990, 362);
+            ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText(participantName || 'مشارك مميز', canvas.width / 2, 372);
 
             // تفاصيل الموعد والمدرب
             ctx.fillStyle = '#E0F2FE';
-            ctx.font = 'bold 21px sans-serif';
-            ctx.fillText('الموعد: يوم الأحد القادم — الساعة 20:00 مساءً', 1015, 442);
+            ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('تقديم المدرب: أحمد رجوح', canvas.width - 74, 470);
+            ctx.fillText('الموعد: يوم الأحد القادم — 20:00 مساءً', canvas.width - 74, 515);
 
-            ctx.fillStyle = '#BAE6FD';
-            ctx.font = '600 20px sans-serif';
-            ctx.fillText('تقديم المدرب الدولي: أحمد رجوح (Ahmed Redjouh)', 1015, 485);
-
+            // رقم التذكرة
             ctx.fillStyle = '#38BDF8';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText('حالة المقعد: مؤكد ✓ — بث مباشر عبر الإنترنت', 1015, 530);
-
-            // 4. القسم الأيسر: شارة الدخول ورقم التذكرة
-            ctx.textAlign = 'center';
-
-            ctx.fillStyle = '#0EA5E9';
-            drawRoundedRect(ctx, 75, 82, 185, 46, 23);
-            ctx.fill();
-
+            ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('TICKET ID', 74, 470);
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText('VIP PASS', 167, 111);
+            ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('#' + currentTicketCode, 74, 515);
 
-            ctx.strokeStyle = '#38BDF8';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(167, 248, 62, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
-            ctx.beginPath();
-            ctx.arc(167, 248, 50, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#38BDF8';
-            ctx.lineWidth = 6;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(144, 249);
-            ctx.lineTo(160, 265);
-            ctx.lineTo(192, 231);
-            ctx.stroke();
-
-            ctx.fillStyle = '#7DD3FC';
-            ctx.font = 'bold 15px sans-serif';
-            ctx.fillText('TICKET ID', 167, 358);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 24px sans-serif';
-            ctx.fillText(`#${currentTicketCode}`, 167, 391);
-
-            ctx.fillStyle = '#BAE6FD';
-            ctx.font = '600 15px sans-serif';
-            ctx.fillText('احتفظ بهذه البطاقة', 167, 445);
-            ctx.fillText('في هاتفك للدخول', 167, 470);
-
-            return canvas.toDataURL('image/png');
+            generatedTicketDataUrl = canvas.toDataURL('image/png');
+            const fullImg = document.getElementById('fullTicketImage');
+            const previewImg = document.getElementById('generatedTicketImage');
+            if (fullImg) fullImg.src = generatedTicketDataUrl;
+            if (previewImg) previewImg.src = generatedTicketDataUrl;
         }
 
-        // فتح واجهة عرض بطاقة التسجيل الكاملة عند الضغط على "استلام بطاقة التسجيل"
         function openTicketFullView() {
-            try {
-                if (!generatedTicketDataUrl) {
-                    generatedTicketDataUrl = buildRegistrationCardDataUrl();
-                }
-                const fullImg = document.getElementById('fullTicketImage');
-                if (fullImg) {
-                    fullImg.src = generatedTicketDataUrl;
-                }
-                closeWhatsappModal();
-                setTimeout(() => {
-                    openModal('ticketViewerModal', 'ticketViewerModalContent');
-                }, 220);
-            } catch (err) {
-                console.error('Error opening ticket view:', err);
+            if (!generatedTicketDataUrl) {
+                const nameVal = document.getElementById('fullName')?.value.trim() || 'مشارك مميز';
+                prepareRegistrationTicket(nameVal);
             }
+            closeWhatsappModal();
+            setTimeout(() => {
+                openModal('ticketViewerModal', 'ticketViewerModalContent');
+            }, 260);
         }
 
-        // الرجوع إلى الواجهة السابقة التي تحتوي على زر الانضمام لمجموعة الواتساب
         function returnToWhatsappModal() {
             closeModal('ticketViewerModal', 'ticketViewerModalContent');
             setTimeout(() => {
                 openWhatsappModal();
-            }, 220);
+            }, 260);
         }
 
-        // تحميل البطاقة إلى معرض صور الهاتف ثم الرجوع للنافذة السابقة (مجموعة الواتساب)
         async function downloadTicketAndReturn() {
+            if (!generatedTicketDataUrl) return;
             try {
-                if (!generatedTicketDataUrl) {
-                    generatedTicketDataUrl = buildRegistrationCardDataUrl();
-                }
-                const fileName = `بطاقة-التسجيل-${currentTicketCode}.png`;
-                const res = await fetch(generatedTicketDataUrl);
-                const blob = await res.blob();
-                const file = new File([blob], fileName, { type: 'image/png' });
-
-                let sharedToGallery = false;
-                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'بطاقة التسجيل — ويبينار هندسة الحياة'
-                    });
-                    sharedToGallery = true;
-                }
-
-                if (!sharedToGallery) {
-                    const blobUrl = URL.createObjectURL(blob);
-                    const downloadLink = document.createElement('a');
-                    downloadLink.href = blobUrl;
-                    downloadLink.download = fileName;
-                    document.body.appendChild(downloadLink);
-                    downloadLink.click();
-                    document.body.removeChild(downloadLink);
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-                }
-
-                const badge = document.getElementById('ticketSavedBadge');
-                const btnText = document.getElementById('claimTicketBtnText');
-                if (badge) badge.classList.remove('hidden');
-                if (btnText) btnText.textContent = 'عرض بطاقة التسجيل';
-
-                setTimeout(() => {
-                    returnToWhatsappModal();
-                }, 300);
+                const link = document.createElement('a');
+                link.href = generatedTicketDataUrl;
+                link.download = `Excellence-VIP-Pass-${currentTicketCode}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
             } catch (err) {
-                console.error('Error saving ticket to phone:', err);
-                returnToWhatsappModal();
+                console.error(err);
             }
+
+            const savedBadge = document.getElementById('ticketSavedBadge');
+            const claimBtnText = document.getElementById('claimTicketBtnText');
+            if (savedBadge) savedBadge.classList.remove('hidden');
+            if (claimBtnText) claimBtnText.textContent = 'عرض بطاقة التسجيل مرة أخرى';
+
+            returnToWhatsappModal();
         }
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.testimonial-slide');
-        const dots = document.querySelectorAll('.t-dot');
+        // سلايدر آراء المشاركين ثلاثي الأبعاد
+        const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+        const dots = Array.from(document.querySelectorAll('.t-dot'));
         const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const counterTotalEl = document.getElementById('slideCounterTotal');
+        if (counterTotalEl) counterTotalEl.textContent = totalSlides;
 
         function renderTestimonials() {
-            const counterCurrent = document.getElementById('slideCounterCurrent');
-            const counterTotal = document.getElementById('slideCounterTotal');
-            if (counterCurrent) counterCurrent.textContent = currentSlide + 1;
-            if (counterTotal) counterTotal.textContent = totalSlides;
+            const counterCurrentEl = document.getElementById('slideCounterCurrent');
+            if (counterCurrentEl) counterCurrentEl.textContent = currentSlide + 1;
 
             slides.forEach((slide, idx) => {
                 slide.style.position = 'absolute';
                 slide.style.top = '50%';
                 slide.style.left = '50%';
                 slide.style.transition = 'all 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-                slide.style.cursor = 'pointer';
+                slide.style.cursor = idx === currentSlide ? 'default' : 'pointer';
 
                 let diff = idx - currentSlide;
                 if (diff > totalSlides / 2) diff -= totalSlides;
@@ -2162,17 +2053,13 @@
                     slide.style.transform = 'translate(-50%, -50%) scale(1)';
                     slide.style.zIndex = '30';
                     slide.style.opacity = '1';
-                    slide.style.filter = 'brightness(1)';
-                    slide.style.boxShadow = '0 20px 50px rgba(4, 18, 43, 0.2), 0 0 25px rgba(14, 165, 233, 0.28)';
-                    slide.style.borderColor = '#0EA5E9';
+                    slide.style.filter = 'brightness(1) drop-shadow(0 18px 35px rgba(4, 18, 43, 0.22))';
                 } else if (diff === 1 || diff === -1) {
-                    const offsetX = diff * (window.innerWidth < 640 ? 140 : 270);
+                    const offsetX = diff * (window.innerWidth < 640 ? 145 : 280);
                     slide.style.transform = `translate(calc(-50% + ${offsetX}px), -50%) scale(0.76)`;
                     slide.style.zIndex = '20';
-                    slide.style.opacity = '0.6';
-                    slide.style.filter = 'brightness(0.85)';
-                    slide.style.boxShadow = '0 10px 25px rgba(4, 18, 43, 0.1)';
-                    slide.style.borderColor = '#BAE6FD';
+                    slide.style.opacity = '0.65';
+                    slide.style.filter = 'brightness(0.85) drop-shadow(0 10px 20px rgba(4, 18, 43, 0.12))';
                 } else {
                     slide.style.transform = 'translate(-50%, -50%) scale(0.55)';
                     slide.style.zIndex = '10';
