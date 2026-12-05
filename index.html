@@ -1213,8 +1213,8 @@
                         <i data-lucide="chevron-left" class="w-6 h-6 text-navy-950"></i>
                     </button>
 
-                    <div class="px-4 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-en font-bold text-royal-700 shadow-sm">
-                        <span id="slideCounterCurrent">1</span> / <span id="slideCounterTotal">10</span>
+                    <div id="slideCounterBadge" class="px-4 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-en font-bold text-royal-700 shadow-sm">
+                        <span id="slideCounterCurrent">1</span> / <span id="slideCounterTotal">5</span>
                     </div>
 
                     <button type="button" onclick="nextTestimonial()" aria-label="التعليق التالي"
@@ -1224,15 +1224,14 @@
                 </div>
 
                 <!-- =========================================================
-                     حاوية السلايدر التفاعلية (الصور تظهر مباشرة بالكامل دون مربعات إضافية)
-                     ملاحظة: ضع صورك داخل مجلد testimonials بجانب index.html بالأسماء من 1.jpg إلى 10.jpg
+                     حاوية السلايدر التفاعلية (5 صور تظهر مباشرة بدون أي مربع أزرق فارغ)
                      ========================================================= -->
                 <div id="testimonialsTrack" class="relative max-w-5xl mx-auto h-[350px] sm:h-[450px] flex items-center justify-center overflow-hidden select-none">
                     
                     <!-- صورة التعليق 1 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/1.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+1';"
+                             onerror="handleTestimonialImgError(this, 1)"
                              alt="رأي مشارك في الدورة 1"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
@@ -1240,7 +1239,7 @@
                     <!-- صورة التعليق 2 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/2.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+2';"
+                             onerror="handleTestimonialImgError(this, 2)"
                              alt="رأي مشارك في الدورة 2"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
@@ -1248,7 +1247,7 @@
                     <!-- صورة التعليق 3 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/3.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+3';"
+                             onerror="handleTestimonialImgError(this, 3)"
                              alt="رأي مشارك في الدورة 3"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
@@ -1256,7 +1255,7 @@
                     <!-- صورة التعليق 4 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/4.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/7DD3FC?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+4';"
+                             onerror="handleTestimonialImgError(this, 4)"
                              alt="رأي مشارك في الدورة 4"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
@@ -1264,65 +1263,20 @@
                     <!-- صورة التعليق 5 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/5.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+5';"
+                             onerror="handleTestimonialImgError(this, 5)"
                              alt="رأي مشارك في الدورة 5"
-                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
-                    </div>
-
-                    <!-- صورة التعليق 6 -->
-                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
-                        <img src="testimonials/6.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+6';"
-                             alt="رأي مشارك في الدورة 6"
-                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
-                    </div>
-
-                    <!-- صورة التعليق 7 -->
-                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
-                        <img src="testimonials/7.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/38BDF8?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+7';"
-                             alt="رأي مشارك في الدورة 7"
-                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
-                    </div>
-
-                    <!-- صورة التعليق 8 -->
-                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
-                        <img src="testimonials/8.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/071E46/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+8';"
-                             alt="رأي مشارك في الدورة 8"
-                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
-                    </div>
-
-                    <!-- صورة التعليق 9 -->
-                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
-                        <img src="testimonials/9.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/0284C7/FFFFFF?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+9';"
-                             alt="رأي مشارك في الدورة 9"
-                             class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
-                    </div>
-
-                    <!-- صورة التعليق 10 -->
-                    <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
-                        <img src="testimonials/10.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x720/04122B/7DD3FC?text=%D8%B5%D9%88%D8%B1%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%82+10';"
-                             alt="رأي مشارك في الدورة 10"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
                 </div>
 
-                <!-- مؤشرات النقاط السفلية (10 نقاط) -->
-                <div class="flex flex-wrap items-center justify-center gap-2 mt-4" dir="ltr">
+                <!-- مؤشرات النقاط السفلية (5 نقاط) -->
+                <div id="testimonialsDots" class="flex flex-wrap items-center justify-center gap-2 mt-4" dir="ltr">
                     <button type="button" onclick="goToTestimonial(0)" aria-label="الشريحة 1" class="t-dot h-2.5 w-8 rounded-full bg-royal-500 transition-all duration-300"></button>
                     <button type="button" onclick="goToTestimonial(1)" aria-label="الشريحة 2" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
                     <button type="button" onclick="goToTestimonial(2)" aria-label="الشريحة 3" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
                     <button type="button" onclick="goToTestimonial(3)" aria-label="الشريحة 4" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
                     <button type="button" onclick="goToTestimonial(4)" aria-label="الشريحة 5" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(5)" aria-label="الشريحة 6" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(6)" aria-label="الشريحة 7" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(7)" aria-label="الشريحة 8" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(8)" aria-label="الشريحة 9" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(9)" aria-label="الشريحة 10" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
                 </div>
             </div>
 
@@ -1974,22 +1928,27 @@
             ctx.fillStyle = '#38BDF8';
             ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText('TICKET ID', 74, 470);
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('#' + currentTicketCode, 74, 515);
+            ctx.fillText(`#${currentTicketCode}`, 74, 515);
 
             generatedTicketDataUrl = canvas.toDataURL('image/png');
+
             const fullImg = document.getElementById('fullTicketImage');
-            const previewImg = document.getElementById('generatedTicketImage');
             if (fullImg) fullImg.src = generatedTicketDataUrl;
+
+            const previewImg = document.getElementById('generatedTicketImage');
             if (previewImg) previewImg.src = generatedTicketDataUrl;
+
+            const savedBadge = document.getElementById('ticketSavedBadge');
+            if (savedBadge) savedBadge.classList.add('hidden');
+
+            const claimText = document.getElementById('claimTicketBtnText');
+            if (claimText) claimText.textContent = 'استلام بطاقة التسجيل';
         }
 
         function openTicketFullView() {
             if (!generatedTicketDataUrl) {
-                const nameVal = document.getElementById('fullName')?.value.trim() || 'مشارك مميز';
-                prepareRegistrationTicket(nameVal);
+                const nameInput = document.getElementById('fullName');
+                prepareRegistrationTicket(nameInput ? nameInput.value.trim() : '');
             }
             closeWhatsappModal();
             setTimeout(() => {
@@ -2006,37 +1965,108 @@
 
         async function downloadTicketAndReturn() {
             if (!generatedTicketDataUrl) return;
+
             try {
-                const link = document.createElement('a');
-                link.href = generatedTicketDataUrl;
-                link.download = `Excellence-VIP-Pass-${currentTicketCode}.png`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                // محاولة استخدام مشاركة الهاتف لحفظ الصورة مباشرة في معرض الصور (iOS / Android)
+                const response = await fetch(generatedTicketDataUrl);
+                const blob = await response.blob();
+                const file = new File([blob], `VIP-Pass-${currentTicketCode}.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'بطاقة حضور ويبينار هندسة الحياة',
+                        text: 'بطاقة الحضور الرسمية — أكاديمية إكسيلانس'
+                    });
+                } else {
+                    triggerDirectDownload();
+                }
             } catch (err) {
-                console.error(err);
+                if (err && err.name !== 'AbortError') {
+                    triggerDirectDownload();
+                }
             }
 
             const savedBadge = document.getElementById('ticketSavedBadge');
-            const claimBtnText = document.getElementById('claimTicketBtnText');
             if (savedBadge) savedBadge.classList.remove('hidden');
-            if (claimBtnText) claimBtnText.textContent = 'عرض بطاقة التسجيل مرة أخرى';
+
+            const previewContainer = document.getElementById('registrationCardPreview');
+            if (previewContainer) previewContainer.classList.remove('hidden');
+
+            const claimText = document.getElementById('claimTicketBtnText');
+            if (claimText) claimText.textContent = 'عرض بطاقة التسجيل مرة أخرى';
 
             returnToWhatsappModal();
         }
 
-        // سلايدر آراء المشاركين ثلاثي الأبعاد
-        const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
-        const dots = Array.from(document.querySelectorAll('.t-dot'));
-        const totalSlides = slides.length;
+        function triggerDirectDownload() {
+            const link = document.createElement('a');
+            link.href = generatedTicketDataUrl;
+            link.download = `VIP-Pass-${currentTicketCode}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // سلايدر آراء المشاركين ثلاثي الأبعاد (بدون مربعات زرقاء فارغة + كشف تلقائي للصور)
+        let slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+        let dots = Array.from(document.querySelectorAll('.t-dot'));
         let currentSlide = 0;
 
-        const counterTotalEl = document.getElementById('slideCounterTotal');
-        if (counterTotalEl) counterTotalEl.textContent = totalSlides;
+        function syncTestimonialsList() {
+            slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+            const dotsContainer = document.getElementById('testimonialsDots');
+            const total = slides.length;
+
+            const counterTotalEl = document.getElementById('slideCounterTotal');
+            if (counterTotalEl) counterTotalEl.textContent = total;
+
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                slides.forEach((_, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', `الشريحة ${idx + 1}`);
+                    btn.onclick = () => goToTestimonial(idx);
+                    btn.className = idx === currentSlide
+                        ? 't-dot h-2.5 w-8 rounded-full bg-royal-500 transition-all duration-300'
+                        : 't-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300';
+                    dotsContainer.appendChild(btn);
+                });
+                dots = Array.from(dotsContainer.querySelectorAll('.t-dot'));
+            }
+
+            if (currentSlide >= total) currentSlide = Math.max(0, total - 1);
+            renderTestimonials();
+        }
+
+        // تجربة المسارات المختلفة للصورة قبل إخفائها حتى لا يظهر أي مربع أزرق فارغ
+        function handleTestimonialImgError(img, num) {
+            const step = Number(img.dataset.fallbackStep || 0);
+            const candidates = [
+                `testimonials/${num}.png`,
+                `testimonials/${num}.jpeg`,
+                `testimonials/${num}.webp`,
+                `${num}.jpg`,
+                `${num}.png`,
+                `${num}.jpeg`
+            ];
+            if (step < candidates.length) {
+                img.dataset.fallbackStep = String(step + 1);
+                img.src = candidates[step];
+            } else {
+                const slide = img.closest('.testimonial-slide');
+                if (slide) slide.remove();
+                syncTestimonialsList();
+            }
+        }
 
         function renderTestimonials() {
+            const totalSlides = slides.length;
             const counterCurrentEl = document.getElementById('slideCounterCurrent');
-            if (counterCurrentEl) counterCurrentEl.textContent = currentSlide + 1;
+            if (counterCurrentEl) counterCurrentEl.textContent = totalSlides > 0 ? currentSlide + 1 : 0;
+
+            if (totalSlides === 0) return;
 
             slides.forEach((slide, idx) => {
                 slide.style.position = 'absolute';
@@ -2049,7 +2079,7 @@
                 if (diff > totalSlides / 2) diff -= totalSlides;
                 if (diff < -totalSlides / 2) diff += totalSlides;
 
-                if (diff === 0) {
+                if (diff === 0 || totalSlides === 1) {
                     slide.style.transform = 'translate(-50%, -50%) scale(1)';
                     slide.style.zIndex = '30';
                     slide.style.opacity = '1';
@@ -2066,7 +2096,7 @@
                     slide.style.opacity = '0';
                     slide.style.pointerEvents = 'none';
                 }
-                if (diff === 0 || diff === 1 || diff === -1) {
+                if (diff === 0 || diff === 1 || diff === -1 || totalSlides === 1) {
                     slide.style.pointerEvents = 'auto';
                 }
             });
@@ -2081,23 +2111,27 @@
         }
 
         function nextTestimonial() {
-            currentSlide = (currentSlide + 1) % totalSlides;
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
             renderTestimonials();
         }
 
         function prevTestimonial() {
-            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
             renderTestimonials();
         }
 
         function goToTestimonial(index) {
+            if (slides.length === 0) return;
             currentSlide = index;
             renderTestimonials();
         }
 
-        slides.forEach((slide, idx) => {
+        slides.forEach((slide) => {
             slide.addEventListener('click', () => {
-                if (idx !== currentSlide) {
+                const idx = slides.indexOf(slide);
+                if (idx !== -1 && idx !== currentSlide) {
                     goToTestimonial(idx);
                 }
             });
