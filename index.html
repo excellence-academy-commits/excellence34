@@ -603,7 +603,7 @@
                 <!-- مشغل الفيديو التعريفي الطولي (Reels 9:16) -->
                 <div class="mt-8 sm:mt-10 max-w-[310px] sm:max-w-[360px] mx-auto">
                     <div id="vslContainer" class="relative rounded-[2rem] overflow-hidden bg-navy-950 border-2 border-sky-200 shadow-[0_24px_60px_-12px_rgba(4,30,58,0.28)] aspect-[9/16]">
-                        <video id="academyIntroVideo" src="intro-video.mp4" class="w-full h-full object-cover" playsinline controls preload="auto" aria-label="الفيديو التعريفي بالأكاديمية">
+                        <video id="academyIntroVideo" src="intro-video.mp4" poster="ahmed.jpg" class="w-full h-full object-cover" playsinline controls preload="metadata" onerror="handleIntroVideoError(this)" aria-label="الفيديو التعريفي بالأكاديمية">
                             <source src="intro-video.mp4" type="video/mp4">
                         </video>
 
@@ -616,7 +616,7 @@
                             <h3 class="relative z-10 mt-6 text-lg sm:text-xl font-extrabold text-white leading-snug drop-shadow">
                                 شاهد الفيديو التعريفي — <span class="text-sky-400">هندسة الحياة</span>
                             </h3>
-                            <p class="relative z-10 mt-2 text-xs sm:text-sm text-sky-200 drop-shadow">
+                            <p id="videoStatusHint" class="relative z-10 mt-2 text-xs sm:text-sm text-sky-200 drop-shadow">
                                 تقديم المدرب أحمد رجوح — Excellence Academy 🔊
                             </p>
                         </div>
@@ -1745,8 +1745,40 @@
                 video.muted = false;
                 video.play().catch(() => {
                     video.muted = true;
-                    video.play().catch(() => {});
+                    video.play().catch(() => {
+                        handleIntroVideoError(video);
+                    });
                 });
+            }
+        }
+
+        // معالجة بديلة لمسارات الفيديو على GitHub Pages و Git LFS
+        function handleIntroVideoError(video) {
+            if (!video) return;
+            const step = Number(video.dataset.retryStep || 0);
+            const hostParts = window.location.hostname.split('.');
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const candidates = ['./intro-video.mp4', 'video.mp4'];
+
+            if (hostParts.length >= 3 && hostParts[1] === 'github' && pathParts.length >= 1) {
+                const user = hostParts[0];
+                const repo = pathParts[0];
+                candidates.push(`https://media.githubusercontent.com/media/${user}/${repo}/main/intro-video.mp4`);
+                candidates.push(`https://raw.githubusercontent.com/${user}/${repo}/main/intro-video.mp4`);
+            }
+
+            if (step < candidates.length) {
+                video.dataset.retryStep = String(step + 1);
+                video.src = candidates[step];
+                video.load();
+                video.play().catch(() => {});
+            } else {
+                const overlay = document.getElementById('videoPlayOverlay');
+                const hint = document.getElementById('videoStatusHint');
+                if (overlay) overlay.classList.remove('hidden');
+                if (hint) {
+                    hint.textContent = 'تأكد من أن ملف intro-video.mp4 بصيغة MP4 (H.264) وحجمه أقل من 25MB على GitHub';
+                }
             }
         }
 
