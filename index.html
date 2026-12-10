@@ -4,28 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;
-n.push=n;
-n.loaded=!0;
-n.version='2.0';
-n.queue=[];
-t=b.createElement(e);
-t.async=!0;
-t.src=v;
-s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)
-}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
 
-fbq('init', '23977642238519893');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
-    <title>هندسة الحياة | التخطيط الاستراتيجي الشخصي — أكاديمية إكسيلانس</title>
+    fbq('init', '23977642238519893');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=23977642238519893&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <title>تحويل الأفكار إلى مشاريع ناجحة — أكاديمية إكسيلانس</title>
     <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- تحميل خطوط احترافية عالية الوضوح -->
@@ -45,16 +42,16 @@ fbq('track', 'PageView');
                     },
                     colors: {
                         navy: {
-                            950: '#04122B',
-                            900: '#071E46',
-                            800: '#0B2B63',
+                            950: '#021226',
+                            900: '#051E3E',
+                            800: '#0A2E5C',
                         },
-                        royal: {
-                            700: '#0369A1',
-                            600: '#0284C7',
-                            500: '#0EA5E9',
-                            400: '#38BDF8',
-                            300: '#7DD3FC',
+                        sky: {
+                            700: '#062C56',
+                            600: '#0A3D75',
+                            500: '#0F4C92',
+                            400: '#1D63B8',
+                            300: '#609CE1',
                         }
                     }
                 }
@@ -63,35 +60,69 @@ fbq('track', 'PageView');
     </script>
     <style>
         /* =========================================================
-           1. الخلفيات البيضاء النظيفة والهوية الزرقاء المشرقة
+           1. خلفية بيضاء بسيطة ومتحركة برموز ناعمة بدون مربعات
            ========================================================= */
         html {
             font-size: clamp(14px, 0.35vw + 13px, 16px);
         }
         body {
             background-color: #FFFFFF;
-            color: #04122B;
+            color: #021226;
             overflow-x: hidden;
             width: 100%;
         }
 
-        /* منع انضغاط أو تشوه الأيقونات على كافة الشاشات */
         svg, i[data-lucide] {
             flex-shrink: 0 !important;
         }
 
-        .blueprint-grid-dark {
-            background-size: 48px 48px;
-            background-image: 
-                linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+        /* حركة الهالات والرموز العائمة في الخلفية */
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(0, -22px, 0) rotate(8deg);
+            }
         }
 
-        .blueprint-grid-light {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+        @keyframes floatReverse {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(14px, 18px, 0) rotate(-8deg);
+            }
+        }
+
+        @keyframes orbDrift {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(-25px, 20px, 0) scale(1.06);
+            }
+        }
+
+        .floating-symbol {
+            position: absolute;
+            pointer-events: none;
+            color: rgba(15, 76, 146, 0.14);
+            animation: floatSlow 9s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .floating-symbol-alt {
+            position: absolute;
+            pointer-events: none;
+            color: rgba(10, 61, 117, 0.12);
+            animation: floatReverse 11s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .ambient-orb {
+            animation: orbDrift 14s ease-in-out infinite;
+            will-change: transform;
         }
 
         /* =========================================================
@@ -113,7 +144,7 @@ fbq('track', 'PageView');
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(14, 165, 233, 0) 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(29, 99, 184, 0) 70%);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             transform: scale(0);
             z-index: -1;
@@ -126,50 +157,47 @@ fbq('track', 'PageView');
             transform: scale(0.96);
         }
 
-        /* الزر الأساسي المتوهج بالأزرق السماوي */
         .glow-btn-cyan-blue {
-            background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 55%, #38BDF8 100%);
+            background: linear-gradient(135deg, #051E3E 0%, #0A3D75 50%, #1D63B8 100%);
             color: #FFFFFF;
-            border: 1.5px solid #7DD3FC;
-            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.45), 0 0 15px rgba(56, 189, 248, 0.3);
+            border: 1.5px solid #609CE1;
+            box-shadow: 0 10px 25px -5px rgba(10, 61, 117, 0.5), 0 0 18px rgba(29, 99, 184, 0.35);
         }
         .glow-btn-cyan-blue:hover {
-            box-shadow: 0 14px 35px -5px rgba(14, 165, 233, 0.65), 0 0 28px rgba(56, 189, 248, 0.6);
+            box-shadow: 0 14px 35px -5px rgba(10, 61, 117, 0.7), 0 0 28px rgba(29, 99, 184, 0.65);
             transform: translateY(-2px);
         }
 
-        /* زر الواتساب المتوهج باللون الأخضر */
         .glow-btn-whatsapp {
             background: linear-gradient(135deg, #16A34A 0%, #22C55E 55%, #4ADE80 100%);
             color: #FFFFFF;
             border: 1.5px solid #86EFAC;
-            box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.45), 0 0 15px rgba(34, 197, 94, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.42), 0 0 15px rgba(34, 197, 94, 0.3);
         }
         .glow-btn-whatsapp:hover {
-            box-shadow: 0 14px 35px -5px rgba(34, 197, 94, 0.65), 0 0 28px rgba(74, 222, 128, 0.6);
+            box-shadow: 0 14px 35px -5px rgba(34, 197, 94, 0.62), 0 0 28px rgba(74, 222, 128, 0.65);
             transform: translateY(-2px);
         }
 
-        /* زر التوهج الحدودي المطابق لتصميم Glowing Buttons في الصورة */
         .glow-btn-outline-blue {
             position: relative;
-            border: 2px solid #00C2FF;
+            border: 2px solid #0F4C92;
             border-radius: 50px;
-            background: rgba(255, 255, 255, 0.95);
-            color: #04122B;
+            background: rgba(255, 255, 255, 0.96);
+            color: #021226;
             transition: all 0.3s ease-in-out;
-            box-shadow: 0 0 12px rgba(0, 194, 255, 0.25);
+            box-shadow: 0 0 12px rgba(15, 76, 146, 0.22);
         }
         .glow-btn-outline-blue:hover,
         .glow-btn-outline-blue:focus-visible {
-            color: #04122B;
-            background: #22D3EE;
-            border-color: #22D3EE;
-            box-shadow: 0 0 15px #22D3EE, 0 0 45px rgba(34, 211, 238, 0.75), 0 0 85px rgba(14, 165, 233, 0.45);
+            color: #FFFFFF;
+            background: #0F4C92;
+            border-color: #1D63B8;
+            box-shadow: 0 0 15px rgba(15, 76, 146, 0.75), 0 0 32px rgba(29, 99, 184, 0.55);
         }
-        .glow-btn-outline-blue:hover i,
-        .glow-btn-outline-blue:hover svg {
-            color: #04122B !important;
+        .glow-btn-outline-blue:hover svg,
+        .glow-btn-outline-blue:hover i {
+            color: #FFFFFF !important;
         }
 
         /* =========================================================
@@ -181,8 +209,109 @@ fbq('track', 'PageView');
         }
         .glow-card:hover {
             transform: translateY(-5px);
-            border-color: #0EA5E9;
-            box-shadow: 0 20px 45px -12px rgba(2, 132, 199, 0.18), 0 0 22px rgba(56, 189, 248, 0.22);
+            border-color: #1D63B8;
+            box-shadow: 0 20px 45px -12px rgba(15, 76, 146, 0.22), 0 0 22px rgba(29, 99, 184, 0.25);
+        }
+
+        .floating-symbol-alt {
+            position: absolute;
+            pointer-events: none;
+            color: rgba(2, 132, 199, 0.12);
+            animation: floatReverse 11s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .ambient-orb {
+            animation: orbDrift 14s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* =========================================================
+           2. خاصية الأزرار المتوهجة (Glowing Buttons)
+           ========================================================= */
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            z-index: 1;
+            white-space: nowrap;
+        }
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0) 70%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(0);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .glow-btn:hover::before {
+            transform: scale(1);
+        }
+        .glow-btn:active {
+            transform: scale(0.96);
+        }
+
+        .glow-btn-cyan-blue {
+            background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 50%, #38BDF8 100%);
+            color: #FFFFFF;
+            border: 1.5px solid #BAE6FD;
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.45), 0 0 18px rgba(56, 189, 248, 0.35);
+        }
+        .glow-btn-cyan-blue:hover {
+            box-shadow: 0 14px 35px -5px rgba(14, 165, 233, 0.65), 0 0 28px rgba(56, 189, 248, 0.65);
+            transform: translateY(-2px);
+        }
+
+        .glow-btn-whatsapp {
+            background: linear-gradient(135deg, #16A34A 0%, #22C55E 55%, #4ADE80 100%);
+            color: #FFFFFF;
+            border: 1.5px solid #86EFAC;
+            box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.42), 0 0 15px rgba(34, 197, 94, 0.3);
+        }
+        .glow-btn-whatsapp:hover {
+            box-shadow: 0 14px 35px -5px rgba(34, 197, 94, 0.62), 0 0 28px rgba(74, 222, 128, 0.65);
+            transform: translateY(-2px);
+        }
+
+        .glow-btn-outline-blue {
+            position: relative;
+            border: 2px solid #0EA5E9;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #041E3A;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.22);
+        }
+        .glow-btn-outline-blue:hover,
+        .glow-btn-outline-blue:focus-visible {
+            color: #FFFFFF;
+            background: #0EA5E9;
+            border-color: #38BDF8;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.75), 0 0 32px rgba(56, 189, 248, 0.55);
+        }
+        .glow-btn-outline-blue:hover svg,
+        .glow-btn-outline-blue:hover i {
+            color: #FFFFFF !important;
+        }
+
+        /* =========================================================
+           3. البطاقات المتوهجة التفاعلية على الخلفية البيضاء
+           ========================================================= */
+        .glow-card {
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .glow-card:hover {
+            transform: translateY(-5px);
+            border-color: #38BDF8;
+            box-shadow: 0 20px 45px -12px rgba(14, 165, 233, 0.18), 0 0 22px rgba(56, 189, 248, 0.22);
         }
 
         /* =========================================================
@@ -203,7 +332,6 @@ fbq('track', 'PageView');
             filter: blur(0);
         }
 
-        /* حركة انسياب النصوص والعناوين والفقرات أثناء التمرير */
         .text-animate {
             opacity: 0;
             transform: translateY(24px);
@@ -222,32 +350,66 @@ fbq('track', 'PageView');
         .delay-100 { transition-delay: 100ms; }
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
 
-        /* شريط التقدم العلوي */
         #scrollProgress {
             position: fixed;
             top: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #04122B, #0284C7, #0EA5E9, #38BDF8);
-            box-shadow: 0 0 10px rgba(14, 165, 233, 0.6);
+            background: linear-gradient(90deg, #051E3E, #0F4C92, #1D63B8, #609CE1);
+            box-shadow: 0 0 10px rgba(15, 76, 146, 0.65);
             z-index: 100;
             width: 0%;
             transition: width 0.1s ease-out;
         }
 
-        /* نبض زر تشغيل الفيديو VSL */
+        /* نبض زر تشغيل الفيديو التعريفي */
         @keyframes vslPulse {
-            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.75), 0 0 30px rgba(14, 165, 233, 0.65); }
-            70% { box-shadow: 0 0 0 22px rgba(14, 165, 233, 0), 0 0 45px rgba(14, 165, 233, 0.3); }
-            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0), 0 0 30px rgba(14, 165, 233, 0.65); }
+            0% { box-shadow: 0 0 0 0 rgba(15, 76, 146, 0.85), 0 0 30px rgba(29, 99, 184, 0.7); }
+            70% { box-shadow: 0 0 0 22px rgba(15, 76, 146, 0), 0 0 45px rgba(29, 99, 184, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(15, 76, 146, 0), 0 0 30px rgba(29, 99, 184, 0.7); }
         }
         .vsl-play-btn {
             animation: vslPulse 2.2s infinite;
         }
 
-        /* حلقات الكرونوميتر الدائرية وإضاءتها السلسة والمنظمة */
+        /* حلقات الكرونوميتر الدائرية */
+        .chrono-ring {
+            transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            filter: drop-shadow(0 0 6px rgba(15, 76, 146, 0.45));
+        }
+
+        .chrono-card-clean {
+            background: #FFFFFF;
+            border: 1.5px solid #DBEAFE;
+            box-shadow: 0 8px 24px -8px rgba(2, 18, 38, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .chrono-card-clean:hover {
+            transform: translateY(-2px);
+            border-color: #1D63B8;
+            box-shadow: 0 12px 28px -8px rgba(15, 76, 146, 0.22);
+        }
+
+        .chrono-seconds-clean {
+            background: linear-gradient(160deg, #0A3D75 0%, #021226 100%);
+            border: 1.5px solid #1D63B8;
+            box-shadow: 0 12px 30px -8px rgba(2, 18, 38, 0.45), inset 0 1px 0 rgba(96, 156, 225, 0.25);
+        }
+
+        /* نبض زر تشغيل الفيديو التعريفي */
+        @keyframes vslPulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.85), 0 0 30px rgba(56, 189, 248, 0.7); }
+            70% { box-shadow: 0 0 0 22px rgba(14, 165, 233, 0), 0 0 45px rgba(56, 189, 248, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0), 0 0 30px rgba(56, 189, 248, 0.7); }
+        }
+        .vsl-play-btn {
+            animation: vslPulse 2.2s infinite;
+        }
+
+        /* حلقات الكرونوميتر الدائرية */
         .chrono-ring {
             transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             transform: rotate(-90deg);
@@ -257,20 +419,20 @@ fbq('track', 'PageView');
 
         .chrono-card-clean {
             background: #FFFFFF;
-            border: 1.5px solid #BAE6FD;
-            box-shadow: 0 8px 24px -8px rgba(4, 18, 43, 0.06);
+            border: 1.5px solid #E0F2FE;
+            box-shadow: 0 8px 24px -8px rgba(4, 30, 58, 0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .chrono-card-clean:hover {
             transform: translateY(-2px);
             border-color: #38BDF8;
-            box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.18);
+            box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.22);
         }
 
         .chrono-seconds-clean {
-            background: linear-gradient(160deg, #071E46 0%, #04122B 100%);
-            border: 1.5px solid #38BDF8;
-            box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(125, 211, 252, 0.25);
+            background: linear-gradient(160deg, #072A4F 0%, #041E3A 100%);
+            border: 1.5px solid #0EA5E9;
+            box-shadow: 0 12px 30px -8px rgba(4, 30, 58, 0.4), inset 0 1px 0 rgba(125, 211, 252, 0.25);
         }
 
         @keyframes digitFlip {
@@ -281,7 +443,7 @@ fbq('track', 'PageView');
             animation: digitFlip 0.3s ease-out;
         }
 
-        /* أنبوب التقدم العمودي التفاعلي بجانب الجمل أثناء التمرير */
+        /* أنبوب التقدم العمودي التفاعلي أثناء التمرير */
         .scroll-pipe-track {
             position: absolute;
             top: 1.5rem;
@@ -304,8 +466,8 @@ fbq('track', 'PageView');
             width: 100%;
             height: 0%;
             border-radius: 9999px;
-            background: linear-gradient(180deg, #04122B 0%, #0284C7 55%, #0EA5E9 100%);
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.65);
+            background: linear-gradient(180deg, #051E3E 0%, #0F4C92 55%, #1D63B8 100%);
+            box-shadow: 0 0 12px rgba(15, 76, 146, 0.75);
             transition: height 0.12s ease-out;
         }
         .pipe-node {
@@ -314,19 +476,42 @@ fbq('track', 'PageView');
             transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .pipe-item-passed .pipe-node {
-            background: linear-gradient(135deg, #0284C7, #0EA5E9) !important;
+            background: linear-gradient(135deg, #051E3E, #1D63B8) !important;
             color: #FFFFFF !important;
-            border-color: #7DD3FC !important;
-            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.22), 0 4px 12px rgba(2, 132, 199, 0.35);
+            border-color: #609CE1 !important;
+            box-shadow: 0 0 0 4px rgba(15, 76, 146, 0.2), 0 4px 12px rgba(15, 76, 146, 0.4);
             transform: scale(1.08);
         }
         .pipe-item-passed {
-            border-color: #38BDF8 !important;
-            background-color: rgba(240, 249, 255, 0.95) !important;
+            border-color: #609CE1 !important;
+            background-color: rgba(239, 246, 255, 0.92) !important;
+        }
+
+        /* تأثير التوهج للعنوان الأزرق الرئيسي */
+        .hero-title-glow {
+            text-shadow: 0 0 18px rgba(15, 76, 146, 0.38), 0 0 38px rgba(29, 99, 184, 0.25);
+        }
+        .hero-underline-glow {
+            box-shadow: 0 0 14px rgba(15, 76, 146, 0.75), 0 0 28px rgba(29, 99, 184, 0.45);
         }
     </style>
 </head>
-<body class="antialiased bg-white text-navy-950 selection:bg-royal-500 selection:text-white">
+<body class="antialiased bg-white text-navy-950 selection:bg-sky-500 selection:text-white relative">
+
+    <!-- خلفية متحركة بسيطة برموز خفيفة تغطي الصفحة بانسيابية -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="ambient-orb absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-200/25 blur-3xl"></div>
+        <div class="ambient-orb absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl" style="animation-delay: -5s;"></div>
+        <div class="ambient-orb absolute -bottom-24 right-1/3 w-96 h-96 rounded-full bg-sky-100/40 blur-3xl" style="animation-delay: -9s;"></div>
+
+        <!-- رموز هندسية وتخطيطية بسيطة متحركة -->
+        <i data-lucide="compass" class="floating-symbol w-11 h-11 top-28 right-[8%]"></i>
+        <i data-lucide="sparkles" class="floating-symbol-alt w-9 h-9 top-44 left-[10%]" style="animation-delay: -2s;"></i>
+        <i data-lucide="target" class="floating-symbol w-12 h-12 top-[38%] right-[5%]" style="animation-delay: -4s;"></i>
+        <i data-lucide="lightbulb" class="floating-symbol-alt w-10 h-10 top-[54%] left-[7%]" style="animation-delay: -6s;"></i>
+        <i data-lucide="rocket" class="floating-symbol w-11 h-11 top-[72%] right-[9%]" style="animation-delay: -3s;"></i>
+        <i data-lucide="award" class="floating-symbol-alt w-10 h-10 top-[86%] left-[11%]" style="animation-delay: -7s;"></i>
+    </div>
 
     <!-- شريط تقدم القراءة المتوهج -->
     <div id="scrollProgress"></div>
@@ -334,276 +519,249 @@ fbq('track', 'PageView');
     <!-- =========================================================
          الشريط العلوي الأبيض النظيف
          ========================================================= -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-blue-100 shadow-sm">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-sky-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
             
-            <!-- الهوية المؤسسية (ضع صورة شعار الأكاديمية باسم logo.png بجانب ملف index.html) -->
+            <!-- الهوية المؤسسية (الشعار مكبر وبدون مربع خلفي) -->
             <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-navy-950 border border-blue-200 flex items-center justify-center text-royal-400 shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
-                    <img src="logo.png"
-                         onerror="this.onerror=null;this.src='https://placehold.co/120x120/04122B/38BDF8?text=LOGO';"
-                         alt="شعار أكاديمية إكسيلانس"
-                         class="w-full h-full object-cover">
-                </div>
+                <img src="logo.png"
+                     onerror="this.onerror=null;this.src='https://placehold.co/120x120/041E3A/38BDF8?text=EA';"
+                     alt="شعار أكاديمية إكسيلانس"
+                     class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 group-hover:scale-105 transition-transform">
                 <div class="flex flex-col text-right">
                     <span class="font-en text-[11px] sm:text-xs font-extrabold tracking-wider uppercase leading-tight">
-                        <span class="text-navy-950">EXCELLENCE</span> <span class="text-royal-500">ACADEMY</span>
+                        <span class="text-navy-950">EXCELLENCE</span> <span class="text-sky-500">ACADEMY</span>
                     </span>
                     <span class="font-bold text-xs sm:text-sm text-slate-600 leading-tight mt-0.5">أكاديمية إكسيلانس للتدريب والتعليم</span>
                 </div>
             </a>
 
             <!-- روابط التنقل للحواسيب -->
-            <nav class="hidden lg:flex items-center gap-1 bg-blue-50/70 border border-blue-100 p-1.5 rounded-full">
-                <button type="button" onclick="openAcademyModal()" class="px-4 py-1.5 rounded-full text-xs font-bold text-royal-700 bg-white border border-blue-200 hover:border-royal-500 shadow-sm transition flex items-center gap-1.5">
-                    <i data-lucide="info" class="w-3.5 h-3.5 text-royal-500"></i>
-                    <span>ما هي إكسيلانس أكاديمي؟</span>
+            <nav class="hidden lg:flex items-center gap-1 bg-sky-50/70 border border-sky-100 p-1.5 rounded-full">
+                <button type="button" onclick="openAcademyModal()" class="px-4 py-1.5 rounded-full text-xs font-bold text-sky-700 bg-white border border-sky-200 hover:border-sky-500 shadow-sm transition flex items-center gap-1.5">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-sky-500"></i>
+                    <span>عن الأكاديمية</span>
                 </button>
-                <a href="#about-course" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-royal-600 hover:bg-white transition">عن الدورة</a>
-                <a href="#curriculum" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-royal-600 hover:bg-white transition">المحاور الستة</a>
-                <a href="#instructor" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-royal-600 hover:bg-white transition">المدرب</a>
-                <a href="#testimonials" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-royal-600 hover:bg-white transition">آراء المشاركين</a>
+                <a href="#about-course" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-sky-600 hover:bg-white transition">نظرة عامة</a>
+                <a href="#challenges" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-sky-600 hover:bg-white transition">تشخيص التحديات</a>
+                <a href="#curriculum" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-sky-600 hover:bg-white transition">محاور المنهج</a>
+                <a href="#instructor" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-sky-600 hover:bg-white transition">المدرّب</a>
+                <a href="#testimonials" class="px-4 py-1.5 rounded-full text-xs font-semibold text-navy-950 hover:text-sky-600 hover:bg-white transition">آراء المشاركين</a>
             </nav>
 
             <!-- أزرار الشريط العلوي -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <button type="button" onclick="openAcademyModal()" aria-label="ما هي أكاديمية إكسيلانس" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-slate-600 hover:text-royal-600 flex items-center justify-center shrink-0 transition">
+                <button type="button" onclick="openAcademyModal()" aria-label="عن أكاديمية إكسيلانس" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-slate-600 hover:text-sky-600 flex items-center justify-center shrink-0 transition">
                     <i data-lucide="info" class="w-4 h-4"></i>
                 </button>
                 <button type="button" onclick="openRegisterModal()" class="glow-btn glow-btn-outline-blue font-bold px-3.5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-royal-500"></i>
-                    <span>سجّل مجانًا</span>
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500"></i>
+                    <span>سجّل الآن</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- =========================================================
-         القسم الأول: الواجهة الرئيسية + VSL + Chronometer + عن الدورة
+         القسم الأول: الواجهة الرئيسية + الفيديو الطولي + الكرونوميتر + نظرة عامة
          ========================================================= -->
-    <section class="relative bg-white overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-blue-100">
-        <!-- خلفية هندسية زرقاء خفيفة وهالات ضوئية ناعمة على الخلفية البيضاء -->
-        <div class="absolute inset-0 blueprint-grid-light pointer-events-none"></div>
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-[340px] rounded-full bg-royal-400/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-[250px] inset-x-0 h-[280px] bg-[radial-gradient(ellipse_90%_50%_at_50%_50%,rgba(224,242,254,0.45),transparent)] pointer-events-none"></div>
+    <section class="relative bg-transparent overflow-hidden pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-sky-100 z-10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-[340px] rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
-            <!-- 1. عنوان المشروع والمقدمة المباشرة + الفيديو التعريفي VSL -->
+            <!-- 1. العنوان الرئيسي + الفيديو التعريفي الطولي -->
             <div class="max-w-4xl mx-auto text-center reveal active">
-                <div class="inline-flex items-center gap-2.5 bg-white border border-blue-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-navy-950 shadow-sm mb-6">
-                    <span class="w-5 h-5 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div class="inline-flex items-center gap-2.5 bg-white/90 border border-sky-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-navy-950 shadow-sm mb-6">
+                    <span class="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                         <i data-lucide="compass" class="w-3.5 h-3.5"></i>
                     </span>
-                    <span>ويبينار مجاني — أكاديمية إكسيلانس</span>
+                    <span>ويبينار مجاني 100%</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-navy-950">
-                    <span class="block text-royal-600 mb-3">كيف نحول أفكارنا إلى مشاريع ناجحة</span>
-                    <span class="relative inline-block text-2xl sm:text-4xl lg:text-5xl text-navy-950 pb-2">
-                        مجانية 100%
-                        <span class="absolute bottom-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-400 rounded-full"></span>
+                    <span class="hero-title-glow relative inline-block text-sky-600 pb-3">
+                        تحويل الأفكار إلى مشاريع ناجحة
+                        <span class="hero-underline-glow absolute bottom-0 right-0 left-0 h-1 bg-gradient-to-l from-sky-500 to-sky-300 rounded-full"></span>
                     </span>
                 </h1>
 
                 <p class="mt-5 text-lg sm:text-2xl font-bold text-slate-600">
-                    — من عالم التفكير إلى عالم القيادة
+                    التخطيط الاستراتيجي الشخصي
                 </p>
 
                 <p class="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                    برنامج تدريبي عملي يساعدك على اكتشاف ذاتك، وبناء رؤيتك الشخصية والمهنية، وتطوير مهاراتك القيادية، وتحويل أهدافك إلى خطة عملية قابلة للتنفيذ والقياس.
+                    هل تعيش وفق خطة واضحة، أم تترك الأيام والظروف تحدد مسار حياتك؟ اكتشف في هذا الويبينار المجاني كيف تنتقل من مجرد امتلاك الأحلام والأهداف إلى بناء رؤية واضحة وخطة عملية لحياتك.
                 </p>
 
-                <!-- بطاقة التحول الاستراتيجي التفاعلية (بديل احترافي لمكان الفيديو) -->
-                <div class="mt-8 sm:mt-10 max-w-4xl mx-auto">
-                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 border-2 border-royal-400/60 shadow-[0_20px_50px_-12px_rgba(4,18,43,0.3)] p-5 sm:p-8 text-right">
-                        <div class="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none"></div>
-                        <div class="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-royal-500/20 blur-3xl pointer-events-none"></div>
+                <!-- أزرار الدعوة السريعة في الواجهة -->
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button type="button" onclick="openRegisterModal()"
+                        class="glow-btn glow-btn-cyan-blue font-bold text-sm sm:text-base px-8 py-3.5 flex items-center justify-center gap-2.5 w-full sm:w-auto">
+                        <span>أريد التسجيل مجانًا</span>
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#curriculum"
+                        class="glow-btn glow-btn-outline-blue font-bold text-sm sm:text-base px-7 py-3.5 flex items-center justify-center gap-2 w-full sm:w-auto">
+                        <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+                        <span>استكشف محاور المنهج</span>
+                    </a>
+                </div>
 
-                        <!-- رأس البطاقة -->
-                        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-royal-500/20 border border-royal-400/50 text-royal-400 flex items-center justify-center shrink-0">
-                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
-                                </span>
-                                <div>
-                                    <span class="text-xs sm:text-sm font-extrabold text-white block">رحلة التحول في هذا اللقاء المباشر</span>
-                                    <span class="text-[11px] text-royal-300 block">من فكرة في ذهنك إلى مشروع وخطة حياة واضحة</span>
-                                </div>
-                            </div>
-                            <span class="px-3.5 py-1 rounded-full bg-royal-500/20 border border-royal-400/40 text-royal-300 text-xs font-bold">
-                                تطبيق مباشر 100%
-                            </span>
-                        </div>
+                <!-- مشغل الفيديو التعريفي الطولي (Reels 9:16) -->
+                <div class="mt-8 sm:mt-10 max-w-[310px] sm:max-w-[360px] mx-auto">
+                    <div id="vslContainer" class="relative rounded-[2rem] overflow-hidden bg-navy-950 border-2 border-sky-200 shadow-[0_24px_60px_-12px_rgba(4,30,58,0.28)] aspect-[9/16]">
+                        <video id="academyIntroVideo" class="w-full h-full object-cover" playsinline controls preload="metadata" aria-label="الفيديو التعريفي بالأكاديمية">
+                            <source src="./intro-video.mp4" type="video/mp4">
+                        </video>
 
-                        <!-- مقارنة: قبل اللقاء VS بعد اللقاء -->
-                        <div class="relative z-10 grid md:grid-cols-2 gap-4 sm:gap-5">
-                            <!-- قبل اللقاء -->
-                            <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5">
-                                <div class="flex items-center gap-2 text-slate-300 font-bold text-xs sm:text-sm mb-3">
-                                    <span class="w-6 h-6 rounded-full bg-slate-500/20 text-slate-300 flex items-center justify-center shrink-0">
-                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                                    </span>
-                                    <span>قبل تطبيق المنهجية (عالم التفكير)</span>
-                                </div>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300/90">
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
-                                        <span>أفكار وطموحات كثيرة مبعثرة بلا خطة تنفيذ</span>
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
-                                        <span>تأجيل مستمر للأهداف بسبب ضغط المهام اليومية</span>
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
-                                        <span>حيرة في تحديد الأولويات ونقطة الانطلاق الصحيحة</span>
-                                    </li>
-                                </ul>
+                        <!-- غطاء التشغيل الاحترافي -->
+                        <div id="videoPlayOverlay" onclick="startIntroVideo()" role="button" tabindex="0"
+                             class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/85 to-navy-950/95 flex flex-col items-center justify-center p-6 cursor-pointer group">
+                            <div class="vsl-play-btn relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sky-500 border-2 border-sky-300 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-8 h-8 sm:w-9 sm:h-9 fill-current mr-1"></i>
                             </div>
-
-                            <!-- بعد اللقاء -->
-                            <div class="rounded-2xl bg-gradient-to-br from-royal-600/25 to-royal-500/10 border border-royal-400/50 p-4 sm:p-5 shadow-[0_0_25px_rgba(14,165,233,0.15)]">
-                                <div class="flex items-center gap-2 text-royal-300 font-extrabold text-xs sm:text-sm mb-3">
-                                    <span class="w-6 h-6 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
-                                    </span>
-                                    <span>بعد اللقاء المباشر (عالم القيادة)</span>
-                                </div>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-white font-medium">
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
-                                        <span>رؤية شخصية ومهنية واضحة ومكتوبة بدقة</span>
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
-                                        <span>خطة عمل تنفيذية لـ 90 يومًا قابلة للقياس</span>
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-royal-400 shrink-0"></span>
-                                        <span>أدوات عملية لتحويل أفكارك إلى مشاريع ناجحة</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- شريط الركائز الثلاث السفلية -->
-                        <div class="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-4 text-center">
-                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">1. تشخيص</span>
-                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">عجلة الحياة والواقع</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">2. تصميم</span>
-                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">الرؤية والأولويات</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                                <span class="text-royal-400 font-extrabold text-xs sm:text-sm block">3. تنفيذ</span>
-                                <span class="text-[10px] sm:text-xs text-blue-200/80 block mt-0.5">خطة 90 يومًا</span>
-                            </div>
+                            <h3 class="relative z-10 mt-6 text-lg sm:text-xl font-extrabold text-white leading-snug">
+                                شاهد الفيديو التعريفي — <span class="text-sky-400">هندسة الحياة</span>
+                            </h3>
+                            <p class="relative z-10 mt-2 text-xs sm:text-sm text-sky-200">
+                                تقديم المدرب أحمد رجوح — Excellence Academy 🔊
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. مؤقت الكرونوميتر الاحترافي بإضاءة سلسة ومنظمة -->
+            <!-- 2. مؤقت الكرونوميتر الاحترافي لموعد الدورة + بطاقات التفاصيل الثلاث -->
             <div class="mt-12 sm:mt-16 max-w-5xl mx-auto reveal active delay-200">
-                <div class="relative rounded-3xl bg-white border border-blue-200 p-5 sm:p-9 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.16),0_0_0_1px_rgba(224,242,254,0.8)] text-center overflow-hidden">
-                    <!-- إضاءة علوية متدرجة ناعمة ومتوازنة بالكامل -->
-                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(224,242,254,0.75),transparent_70%)] pointer-events-none"></div>
-                    <div class="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-royal-400/80 to-transparent"></div>
+                <div class="relative rounded-3xl bg-white/95 backdrop-blur-sm border border-sky-200 p-5 sm:p-9 shadow-[0_20px_50px_-15px_rgba(14,165,233,0.16),0_0_0_1px_rgba(224,242,254,0.8)] text-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(224,242,254,0.65),transparent_70%)] pointer-events-none"></div>
+                    <div class="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent"></div>
 
-                    <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200 text-navy-950 text-xs sm:text-sm font-bold mb-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-royal-500 animate-ping shrink-0"></span>
-                        <span>موعد الانطلاق المباشر: يوم الاثنين القادم — الساعة 20:00 مساءً</span>
+                    <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-sky-50/90 border border-sky-200 text-navy-950 text-xs sm:text-sm font-bold mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping shrink-0"></span>
+                        <span>موعد الدورة: الاثنين 14 ديسمبر 2026 — الساعة 20:30 بتوقيت الجزائر</span>
                     </div>
-                    <p class="relative z-10 text-slate-500 font-medium text-xs sm:text-sm mb-6 sm:mb-8">العد التنازلي المباشر لإغلاق التسجيل وبدء البث</p>
+                    <p class="relative z-10 text-slate-500 font-medium text-xs sm:text-sm mb-6 sm:mb-8">العد التنازلي المباشر لانطلاق اللقاء التفاعلي عبر تطبيق Zoom</p>
 
                     <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto" dir="ltr">
                         <!-- الأيام -->
                         <div class="chrono-card-clean relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-3xl">
                             <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                                 <svg class="w-full h-full" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#F0F9FF" stroke-width="6" />
-                                    <circle id="ring-days" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#EFF6FF" stroke-width="6" />
+                                    <circle id="ring-days" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0A3D75" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span id="cd-days" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">01</span>
-                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-royal-600 uppercase">DAYS</span>
+                                    <span id="cd-days" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">00</span>
+                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-sky-600 uppercase">DAYS</span>
                                 </div>
                             </div>
-                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">الأيام</span>
+                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">يوم</span>
                         </div>
 
                         <!-- الساعات -->
                         <div class="chrono-card-clean relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-3xl">
                             <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                                 <svg class="w-full h-full" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#F0F9FF" stroke-width="6" />
-                                    <circle id="ring-hours" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#EFF6FF" stroke-width="6" />
+                                    <circle id="ring-hours" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0A3D75" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span id="cd-hours" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">06</span>
-                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-royal-600 uppercase">HOURS</span>
+                                    <span id="cd-hours" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">00</span>
+                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-sky-600 uppercase">HOURS</span>
                                 </div>
                             </div>
-                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">الساعات</span>
+                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">ساعة</span>
                         </div>
 
                         <!-- الدقائق -->
                         <div class="chrono-card-clean relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-3xl">
                             <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                                 <svg class="w-full h-full" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#F0F9FF" stroke-width="6" />
-                                    <circle id="ring-minutes" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="#EFF6FF" stroke-width="6" />
+                                    <circle id="ring-minutes" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#0F4C92" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span id="cd-minutes" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">34</span>
-                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-royal-600 uppercase">MINS</span>
+                                    <span id="cd-minutes" class="font-en text-xl sm:text-3xl font-extrabold text-navy-950">00</span>
+                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-sky-600 uppercase">MINS</span>
                                 </div>
                             </div>
-                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">الدقائق</span>
+                            <span class="mt-2 text-xs sm:text-sm font-bold text-navy-950">دقيقة</span>
                         </div>
 
                         <!-- الثواني -->
                         <div class="chrono-seconds-clean relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-3xl">
                             <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
                                 <svg class="w-full h-full" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(56,189,248,0.2)" stroke-width="6" />
-                                    <circle id="ring-seconds" class="chrono-ring chrono-ring-seconds" cx="50" cy="50" r="42" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(96,156,225,0.22)" stroke-width="6" />
+                                    <circle id="ring-seconds" class="chrono-ring" cx="50" cy="50" r="42" fill="none" stroke="#609CE1" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                                     <span id="cd-seconds" class="font-en text-xl sm:text-3xl font-extrabold text-white">00</span>
-                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-royal-400 uppercase">SECS</span>
+                                    <span class="font-en text-[8px] sm:text-[9px] font-bold tracking-widest text-sky-300 uppercase">SECS</span>
                                 </div>
                             </div>
-                            <span class="mt-2 text-xs sm:text-sm font-bold text-royal-300">الثواني</span>
+                            <span class="mt-2 text-xs sm:text-sm font-bold text-sky-300">ثانية</span>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات تفاصيل الدورة الثلاث -->
+                    <div class="relative z-10 mt-8 grid sm:grid-cols-3 gap-3.5 text-right">
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="video" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-navy-950">بث مباشر عبر الإنترنت</h3>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">انضم إلى الجلسة التفاعلية مباشرةً عبر تطبيق Zoom ومن أي مكان.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-navy-950">شهادة مشاركة رسمية</h3>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">يحصل المشاركون على شهادة مشاركة معتمدة من أكاديمية إكسيلانس.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-sky-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="mic" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-navy-950">تأطير وتقديم</h3>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">المدرب والمحاضر الدولي أحمد رجوح — Ahmed Redjouh.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="relative z-10 mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
                         <button type="button" onclick="openRegisterModal()"
                             class="glow-btn glow-btn-cyan-blue font-bold text-base sm:text-lg px-8 sm:px-10 py-3.5 sm:py-4 flex items-center justify-center gap-3 w-full sm:w-auto">
-                            <span>احجز مقعدك المجاني الآن</span>
+                            <span>أريد التسجيل مجانًا</span>
                             <i data-lucide="arrow-left" class="w-5 h-5"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 3. قسم عن الدورة (شرح احترافي على شكل مطّات مع أنبوب يمتلئ أثناء التمرير) -->
+            <!-- 3. قسم عن هذه الدورة (مع أنبوب التمرير التفاعلي) -->
             <div id="about-course" class="mt-12 sm:mt-14 max-w-5xl mx-auto reveal delay-300">
-                <div class="relative rounded-3xl bg-white border-2 border-blue-100 p-6 sm:p-10 shadow-[0_15px_45px_rgba(4,18,43,0.06)] overflow-hidden">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-7 border-b border-blue-100">
+                <div class="relative rounded-3xl bg-white/95 backdrop-blur-sm border-2 border-sky-100 p-6 sm:p-10 shadow-[0_15px_45px_rgba(4,30,58,0.05)] overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-7 border-b border-sky-100">
                         <div>
-                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-royal-600 mb-1.5">
-                                <span class="w-2 h-2 rounded-full bg-royal-500"></span>
-                                نظرة شاملة
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-600 mb-1.5">
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                PERSONAL STRATEGIC PLANNING
                             </span>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">عن الدورة</h2>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">عن هذه الدورة</h2>
                         </div>
-                        <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal-700 text-xs font-bold shrink-0">
-                            منهجية عملية متكاملة
+                        <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold shrink-0">
+                            مشاركة مجانية بالكامل • عبر الإنترنت
                         </span>
                     </div>
 
@@ -613,48 +771,39 @@ fbq('track', 'PageView');
                         </div>
 
                         <ul class="space-y-3.5 relative z-10">
-                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
+                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-sky-100 transition-all duration-300">
+                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-sky-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
                                     1
                                 </div>
                                 <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                                    <strong class="text-navy-950 font-bold">لقاء تدريبي تطبيقي مجاني بالكامل عبر الإنترنت:</strong> صُمم ليأخذك في رحلة عملية متدرجة لاكتشاف ذاتك وإعادة هندسة مسار حياتك بوعي ووضوح.
+                                    <strong class="text-navy-950 font-bold">هل تعيش وفق خطة واضحة، أم تترك الأيام والظروف تحدد مسار حياتك؟</strong> حان الوقت لتتوقف قليلًا، وتعيد النظر في مسارك، وتبدأ في تصميم مستقبلك بوعي.
                                 </p>
                             </li>
 
-                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
+                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-sky-100 transition-all duration-300">
+                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-sky-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
                                     2
                                 </div>
                                 <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                                    <strong class="text-navy-950 font-bold">الانتقال من العشوائية إلى الرؤية الواضحة:</strong> تتعلم كيف تتوقف عن التفاعل العشوائي مع الظروف وتبدأ في صياغة رؤيتك ورسالتك الشخصية بدقة.
+                                    <strong class="text-navy-950 font-bold">تحويل الأحلام والطموحات إلى واقع:</strong> نتعرف معًا على أساسيات التخطيط الاستراتيجي الشخصي وكيف تنتقل من مجرد امتلاك الأحلام والأهداف إلى بناء رؤية واضحة وخطة عملية لحياتك.
                                 </p>
                             </li>
 
-                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
+                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-sky-100 transition-all duration-300">
+                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-sky-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
                                     3
                                 </div>
                                 <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                                    <strong class="text-navy-950 font-bold">أدوات تشخيص وتحليل استراتيجي عملي:</strong> تطبيق مباشر لأداة عجلة الحياة وتحليل نقاط القوة والفرص لتحديد الفجوة بين واقعك الحالي ومستقبلك المنشود.
+                                    <strong class="text-navy-950 font-bold">إعادة ترتيب الأولويات واكتشاف الإمكانات:</strong> تحديد الاتجاه الذي تريد أن تسير فيه وتقييم وضعك الحالي في مختلف جوانب الحياة بثقة.
                                 </p>
                             </li>
 
-                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
+                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-sky-100 transition-all duration-300">
+                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-sky-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
                                     4
                                 </div>
                                 <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                                    <strong class="text-navy-950 font-bold">منهجية التنفيذ خلال 90 يومًا:</strong> تحويل الطموحات والأمنيات المؤجلة إلى أهداف مرتبة الأولويات وخطوات عملية قابلة للتنفيذ والمتابعة المستمرة.
-                                </p>
-                            </li>
-
-                            <li class="pipe-item group flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-en text-xs font-extrabold">
-                                    5
-                                </div>
-                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
-                                    <strong class="text-navy-950 font-bold">مناسبة للجميع دون اشتراط خبرة مسبقة:</strong> محتوى مبسط وعميق في آنٍ واحد يناسب الطلاب، الموظفين، ورواد الأعمال الساعين لتطوير جودة حياتهم.
+                                    <strong class="text-navy-950 font-bold">النظر إلى الحياة بعقلية المخطط لا بعقلية المتفرج:</strong> أدوات ومنهجيات عملية قابلة للتطبيق الفوري لبناء حياة أكثر وضوحًا وتنظيمًا.
                                 </p>
                             </li>
                         </ul>
@@ -666,150 +815,143 @@ fbq('track', 'PageView');
     </section>
 
     <!-- =========================================================
-         القسم الثاني: هل أنت من الأشخاص الذين... (تشخيص تفاعلي احترافي)
+         القسم الثاني: شاشة التشخيص التفاعلية (هل أنت من الأشخاص الذين...)
          ========================================================= -->
-    <section id="challenges" class="py-20 sm:py-24 bg-white border-b border-blue-100 relative overflow-hidden">
-        <div class="absolute inset-0 blueprint-grid-light opacity-35 pointer-events-none"></div>
+    <section id="challenges" class="py-20 sm:py-24 bg-transparent border-b border-sky-100 relative overflow-hidden z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 reveal">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-royal-500"></span>
-                    <span>تشخيص الواقع الشخصي</span>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                    <span>شاشة التشخيص الذاتي</span>
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 leading-tight">
                     هل أنت من الأشخاص الذين...
                 </h2>
                 <p class="mt-3 text-slate-600 text-sm sm:text-lg leading-relaxed">
-                    الكثيرون يبذلون جهدًا كبيرًا في حياتهم اليومية، لكن غياب الخطة الشخصية الواضحة يجعلهم يدورون في نفس الدائرة. <span class="text-royal-600 font-bold">اضغط على البطاقات التي تصف حالتك:</span>
+                    إذا وجدت نفسك في واحدة من هذه الحالات، فهذا الويبينار صُمم من أجلك. <span class="text-sky-600 font-bold">انقر على الحالات التي تنطبق عليك:</span>
                 </p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                <!-- بطاقة التشخيص 1 -->
-                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white p-6 sm:p-7 rounded-3xl border-2 border-blue-100 shadow-[0_10px_30px_rgba(4,18,43,0.04)] text-right relative overflow-hidden group reveal">
-                    <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <!-- 1 -->
+                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white/95 p-6 sm:p-7 rounded-3xl border-2 border-sky-100 shadow-[0_10px_30px_rgba(4,30,58,0.04)] text-right relative overflow-hidden group reveal">
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200 text-royal-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-royal-500 group-hover:text-white transition-colors">
-                                <i data-lucide="cloud-lightning" class="w-6 h-6"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                <i data-lucide="compass" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-en text-xs font-extrabold tracking-widest text-royal-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">01</span>
+                            <span class="font-en text-xs font-extrabold tracking-widest text-sky-600 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">01</span>
                         </div>
                         <span class="check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">
                             <span class="check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center"></span>
                             <span>ينطبق عليّ</span>
                         </span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5 text-right">أحلام كثيرة بلا نقطة بداية</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-right">
-                        يمتلكون أحلامًا وطموحات كثيرة، لكنهم لا يعرفون من أين يبدؤون أو كيف يحولونها إلى واقع ملموس.
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5">أحلام كثيرة دون خطة واضحة</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يمتلكون أحلامًا وطموحات كثيرة، لكنهم يفتقرون إلى خطة واضحة تحوّلها إلى خطوات عملية.
                     </p>
                 </div>
 
-                <!-- بطاقة التشخيص 2 -->
-                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white p-6 sm:p-7 rounded-3xl border-2 border-blue-100 shadow-[0_10px_30px_rgba(4,18,43,0.04)] text-right relative overflow-hidden group reveal delay-100">
-                    <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <!-- 2 -->
+                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white/95 p-6 sm:p-7 rounded-3xl border-2 border-sky-100 shadow-[0_10px_30px_rgba(4,30,58,0.04)] text-right relative overflow-hidden group reveal delay-100">
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200 text-royal-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-royal-500 group-hover:text-white transition-colors">
-                                <i data-lucide="shuffle" class="w-6 h-6"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-en text-xs font-extrabold tracking-widest text-royal-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">02</span>
+                            <span class="font-en text-xs font-extrabold tracking-widest text-sky-600 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">02</span>
                         </div>
                         <span class="check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">
                             <span class="check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center"></span>
                             <span>ينطبق عليّ</span>
                         </span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5 text-right">تشتت بين الأولويات</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-right">
-                        يشعرون بالتشتت بين كثرة المسؤوليات والمهام اليومية دون وضوح للأهم فالمهم.
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5">بداية حماسية وصعوبة في الاستمرار</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يبدأون أهدافًا جديدة بحماس، ثم يجدون صعوبة في الاستمرار ويشعرون بأن الوقت يمر دون التقدم المطلوب.
                     </p>
                 </div>
 
-                <!-- بطاقة التشخيص 3 -->
-                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white p-6 sm:p-7 rounded-3xl border-2 border-blue-100 shadow-[0_10px_30px_rgba(4,18,43,0.04)] text-right relative overflow-hidden group reveal delay-200">
-                    <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <!-- 3 -->
+                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white/95 p-6 sm:p-7 rounded-3xl border-2 border-sky-100 shadow-[0_10px_30px_rgba(4,30,58,0.04)] text-right relative overflow-hidden group reveal delay-200">
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200 text-royal-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-royal-500 group-hover:text-white transition-colors">
-                                <i data-lucide="calendar-off" class="w-6 h-6"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                <i data-lucide="sliders" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-en text-xs font-extrabold tracking-widest text-royal-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">03</span>
+                            <span class="font-en text-xs font-extrabold tracking-widest text-sky-600 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">03</span>
                         </div>
                         <span class="check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">
                             <span class="check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center"></span>
                             <span>ينطبق عليّ</span>
                         </span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5 text-right">أهداف مؤجلة كل عام</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-right">
-                        يكتبون أهدافهم في بداية كل عام، ثم تتعثر أو تتأجل مع مرور الأشهر بسبب غياب منهجية التنفيذ.
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5">تحديد الأولويات واتخاذ القرارات</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يجدون صعوبة في تحديد الأولويات واتخاذ القرارات ويريدون تنظيم وقتهم وأولوياتهم بوضوح.
                     </p>
                 </div>
 
-                <!-- بطاقة التشخيص 4 -->
-                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white p-6 sm:p-7 rounded-3xl border-2 border-blue-100 shadow-[0_10px_30px_rgba(4,18,43,0.04)] text-right relative overflow-hidden group reveal">
-                    <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <!-- 4 -->
+                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white/95 p-6 sm:p-7 rounded-3xl border-2 border-sky-100 shadow-[0_10px_30px_rgba(4,30,58,0.04)] text-right relative overflow-hidden group reveal">
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200 text-royal-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-royal-500 group-hover:text-white transition-colors">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
                                 <i data-lucide="scale" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-en text-xs font-extrabold tracking-widest text-royal-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">04</span>
+                            <span class="font-en text-xs font-extrabold tracking-widest text-sky-600 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">04</span>
                         </div>
                         <span class="check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">
                             <span class="check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center"></span>
                             <span>ينطبق عليّ</span>
                         </span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5 text-right">البحث عن التوازن الحقيقي</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-right">
-                        يريدون تحقيق التوازن بين العمل، الدراسة، الأسرة، والصحة النفسية والجسدية دون إهمال جانب على حساب آخر.
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5">التوازن واكتشاف القدرات</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يريدون تحقيق التوازن بين مختلف جوانب حياتهم، واكتشاف قدراتهم واستثمار نقاط قوتهم.
                     </p>
                 </div>
 
-                <!-- بطاقة التشخيص 5 -->
-                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white p-6 sm:p-7 rounded-3xl border-2 border-blue-100 shadow-[0_10px_30px_rgba(4,18,43,0.04)] text-right relative overflow-hidden group reveal delay-100">
-                    <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-royal-500 to-royal-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <!-- 5 -->
+                <div onclick="toggleChallengeCard(this)" role="button" tabindex="0" class="challenge-card glow-card cursor-pointer bg-white/95 p-6 sm:p-7 rounded-3xl border-2 border-sky-100 shadow-[0_10px_30px_rgba(4,30,58,0.04)] text-right relative overflow-hidden group reveal delay-100">
                     <div class="flex items-center justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100/80 border border-blue-200 text-royal-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-royal-500 group-hover:text-white transition-colors">
-                                <i data-lucide="navigation-off" class="w-6 h-6"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/80 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-en text-xs font-extrabold tracking-widest text-royal-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">05</span>
+                            <span class="font-en text-xs font-extrabold tracking-widest text-sky-600 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">05</span>
                         </div>
                         <span class="check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">
                             <span class="check-circle w-3.5 h-3.5 rounded-full border border-slate-400 flex items-center justify-center"></span>
                             <span>ينطبق عليّ</span>
                         </span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5 text-right">انشغال دائم بلا تقدم</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-right">
-                        يشعرون بأن الوقت يمضي بسرعة بينما حياتهم تفتقر إلى خطة واضحة واتجاه محدد يقودهم نحو الأفضل.
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-2.5">الانتقال من العشوائية إلى التنظيم</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يريدون الانتقال من حياة عشوائية إلى حياة أكثر وضوحًا وتنظيمًا وبناء خطة واضحة للمرحلة القادمة.
                     </p>
                 </div>
 
-                <!-- بطاقة الحل الفاخرة والنتيجة الفورية -->
-                <div class="glow-card bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 p-6 sm:p-7 rounded-3xl border-2 border-royal-400 text-white flex flex-col justify-between shadow-[0_20px_45px_rgba(4,18,43,0.22)] relative overflow-hidden text-right reveal delay-200">
-                    <div class="absolute inset-0 blueprint-grid-dark opacity-35 pointer-events-none"></div>
+                <!-- بطاقة النتيجة والتوصية المباشرة -->
+                <div class="glow-card bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 p-6 sm:p-7 rounded-3xl border-2 border-sky-400 text-white flex flex-col justify-between shadow-[0_20px_45px_rgba(4,30,58,0.2)] relative overflow-hidden text-right reveal delay-200">
                     <div class="relative z-10">
                         <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-2xl bg-royal-500/20 border border-royal-400 text-royal-400 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.25)]">
-                                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400 text-sky-400 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
                             </div>
-                            <span id="diagnosisStatusPill" class="px-3 py-1 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 text-[11px] font-bold">
-                                نقطة التحول
+                            <span id="diagnosisStatusPill" class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[11px] font-bold">
+                                التوصية الهندسية
                             </span>
                         </div>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2.5 text-right">الحل يبدأ بالتخطيط الواعي</h3>
-                        <p id="diagnosisFeedbackText" class="text-blue-200 text-sm leading-relaxed text-right">
-                            المشكلة غالبًا ليست في نقص القدرات، بل في غياب <strong class="text-royal-400">الخطة الشخصية الواضحة</strong>. وهذا بالضبط ما سنعمل عليه معًا.
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2.5">ابدأ بالنظر إلى حياتك بعقلية المخطط</h3>
+                        <p id="diagnosisFeedbackText" class="text-sky-200 text-sm leading-relaxed">
+                            لا يشترط امتلاك أي خبرة سابقة في التخطيط الاستراتيجي؛ سنأخذك في رحلة عملية واضحة من <strong class="text-sky-400">اكتشاف الذات إلى تصميم المستقبل</strong>.
                         </p>
                     </div>
                     <div class="relative z-10 mt-6 pt-4 border-t border-white/10">
                         <button type="button" onclick="openRegisterModal()" class="glow-btn glow-btn-cyan-blue w-full py-3 px-5 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                            <span>احجز مقعدك المجاني الآن</span>
+                            <span>أريد التسجيل مجانًا</span>
                             <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -819,412 +961,275 @@ fbq('track', 'PageView');
     </section>
 
     <!-- =========================================================
-         القسم الثالث: ماذا ستتعلم خلال الويبينار؟ (المحاور الستة)
+         القسم الثالث: ماذا ستتعلم خلال الويبينار؟ (6 مراحل) + ماذا ستخرج به؟
          ========================================================= -->
-    <section id="curriculum" class="py-20 sm:py-24 bg-blue-50/40 blueprint-grid-light border-b border-blue-100 relative">
+    <section id="curriculum" class="py-20 sm:py-24 bg-sky-50/35 border-b border-sky-100 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-blue-200 text-royal-700 font-bold text-xs tracking-wide mb-3 shadow-sm">خارطة اللقاء التدريبي</span>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 font-bold text-xs tracking-wide mb-3 shadow-sm">خريطة المراحل العملية</span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 leading-tight">
                     ماذا ستتعلم خلال الويبينار؟
                 </h2>
                 <p class="mt-3 text-slate-600 text-base sm:text-lg">
-                    في هذا اللقاء العملي ستتعرف على أساسيات <strong class="text-navy-950">التخطيط الاستراتيجي الشخصي</strong> من خلال محاور واضحة ومباشرة:
+                    سنأخذك في رحلة عملية للتعرف على أهم مراحل <strong class="text-navy-950">التخطيط الاستراتيجي الشخصي</strong>:
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- المحور 1 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">01</span>
-                    <div class="w-12 h-12 rounded-2xl bg-royal-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
-                        <i data-lucide="compass" class="w-6 h-6"></i>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- 1 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">01</span>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">مدخل إلى التخطيط الاستراتيجي الشخصي</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>ما المقصود بالتخطيط الاستراتيجي الشخصي؟</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>الفرق بين العشوائية، والتخطيط اليومي، والتخطيط الاستراتيجي.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>لماذا يفشل كثير من الناس في تحقيق أهدافهم؟</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">1. اكتشاف الذات وفهم الواقع</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• كيف تتعرف على ذاتك بصورة أعمق؟</li>
+                        <li>• اكتشاف القيم الشخصية ونقاط القوة.</li>
+                        <li>• تحديد مجالات التطوير والتحسين.</li>
+                        <li>• تقييم وضعك الحالي في مختلف جوانب الحياة.</li>
                     </ul>
                 </div>
 
-                <!-- المحور 2 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal delay-100">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">02</span>
-                    <div class="w-12 h-12 rounded-2xl bg-royal-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                <!-- 2 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal delay-100">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">02</span>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
                         <i data-lucide="pie-chart" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">تشخيص الواقع الشخصي</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>أين أنت الآن في حياتك؟</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>تقييم مجالات الحياة الأساسية عبر أداة <strong class="text-navy-950">عجلة الحياة</strong>.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>اكتشاف الفجوة بين وضعك الحالي وطموحاتك المستقبلية.</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">02. عجلة الحياة وتحقيق التوازن</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• التعرف على عجلة الحياة.</li>
+                        <li>• تقييم مستوى الرضا في جوانب حياتك المختلفة.</li>
+                        <li>• اكتشاف الجوانب التي تحتاج إلى اهتمام أكبر.</li>
+                        <li>• تحديد أولويات التطوير الشخصي.</li>
                     </ul>
                 </div>
 
-                <!-- المحور 3 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal delay-200">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">03</span>
-                    <div class="w-12 h-12 rounded-2xl bg-royal-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
-                        <i data-lucide="fingerprint" class="w-6 h-6"></i>
+                <!-- 3 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal delay-200">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">03</span>
+                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-sky-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">اكتشاف الذات وبناء الهوية</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>تحديد القيم الجوهرية التي توجه قراراتك.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>اكتشاف نقاط القوة والفرص والتحديات الذاتية.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>فهم أدوارك الأساسية في الحياة.</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">03. بناء الرؤية والرسالة الشخصية</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• ما الفرق بين الرؤية والرسالة والأهداف؟</li>
+                        <li>• كيف تحدد الصورة التي تريد أن تكون عليها في المستقبل؟</li>
+                        <li>• كيف تبني رؤية شخصية تعكس طموحاتك وقيمك؟</li>
+                        <li>• كيف تحدد الاتجاه الذي تريد أن تسير فيه؟</li>
                     </ul>
                 </div>
 
-                <!-- المحور 4 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">04</span>
-                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-royal-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
-                        <i data-lucide="telescope" class="w-6 h-6"></i>
+                <!-- 4 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">04</span>
+                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-sky-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                        <i data-lucide="search-check" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">صياغة الرؤية والرسالة الشخصية</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>كيف ترسم صورة واضحة لمستقبلك خلال السنوات القادمة؟</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>كيف تكتب رؤيتك ورسالتك الشخصية بأسلوب عملي وملهم؟</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">04. التحليل الاستراتيجي الشخصي</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• تحليل نقاط القوة والضعف.</li>
+                        <li>• اكتشاف الفرص والتحديات.</li>
+                        <li>• فهم الفجوة بين واقعك الحالي والمستقبل الذي تطمح إليه.</li>
+                        <li>• تحديد المجالات التي تحتاج إلى تغيير وتطوير.</li>
                     </ul>
                 </div>
 
-                <!-- المحور 5 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal delay-100">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">05</span>
-                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-royal-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                <!-- 5 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal delay-100">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">05</span>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
                         <i data-lucide="target" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">بناء الأهداف الاستراتيجية وترتيب الأولويات</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>تحويل الرؤية إلى أهداف واضحة وقابلة للقياس.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>اختيار الأولويات الحقيقية وتجنب التشتت.</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">05. تحويل الأحلام إلى أهداف وخطط</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• كيف تحول أمنياتك إلى أهداف واضحة؟</li>
+                        <li>• تحديد الأهداف قصيرة ومتوسطة وطويلة المدى.</li>
+                        <li>• ترتيب الأولويات وتحديد ما يستحق التركيز.</li>
+                        <li>• التعرف على مبادئ التخطيط العملي.</li>
                     </ul>
                 </div>
 
-                <!-- المحور 6 -->
-                <div class="glow-card bg-white rounded-3xl p-7 border-2 border-blue-100 shadow-sm relative overflow-hidden reveal delay-200">
-                    <span class="font-en text-5xl font-extrabold text-blue-100 absolute top-4 left-6 select-none">06</span>
-                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-royal-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
+                <!-- 6 -->
+                <div class="glow-card bg-white/95 rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-sm relative overflow-hidden reveal delay-200">
+                    <span class="font-en text-5xl font-extrabold text-sky-100 absolute top-4 left-6 select-none">06</span>
+                    <div class="w-12 h-12 rounded-2xl bg-navy-950 text-sky-400 flex items-center justify-center mb-5 relative z-10 shadow-md shrink-0">
                         <i data-lucide="rocket" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-navy-950 mb-3 relative z-10">الانتقال من التخطيط إلى التنفيذ</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 relative z-10">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>تحويل الأهداف إلى خطة عمل <strong class="text-navy-950">لـ 90 يومًا</strong>.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-royal-500 mt-2 shrink-0"></span>
-                            <span>كيفية المتابعة والتقييم والاستمرار دون انقطاع.</span>
-                        </li>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-950 mb-3 relative z-10">06. من التخطيط إلى التنفيذ</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm leading-relaxed relative z-10">
+                        <li>• كيف تحول أهدافك إلى خطوات عملية؟</li>
+                        <li>• التعرف على منهجية التخطيط لمدة 90 يومًا.</li>
+                        <li>• أهمية العادات والانضباط والاستمرارية.</li>
+                        <li>• كيف تتابع تقدمك وتراجع خطتك وتطورها؟</li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- شريط ماذا ستخرج به من هذا اللقاء؟ -->
+            <div class="mt-12 max-w-5xl mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-sky-200 shadow-md reveal delay-200">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-navy-950 mb-3 text-center">ماذا ستخرج به من هذا اللقاء؟</h3>
+                <p class="text-slate-600 text-sm sm:text-base text-center max-w-3xl mx-auto mb-6">
+                    الهدف ليس أن تخرج بمجرد معلومات جديدة، بل أن تبدأ بالنظر إلى حياتك بعقلية المخطط لا بعقلية المتفرج.
+                </p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-right">
+                        <span class="font-en text-xs font-extrabold text-sky-600 block mb-1">01</span>
+                        <p class="text-sm font-bold text-navy-950">تقييم واقعك الحالي واكتشاف أهم جوانب القوة والتطوير.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-right">
+                        <span class="font-en text-xs font-extrabold text-sky-600 block mb-1">02</span>
+                        <p class="text-sm font-bold text-navy-950">تحديد ما تريده فعلًا من حياتك وبناء رؤية شخصية للمستقبل.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-right">
+                        <span class="font-en text-xs font-extrabold text-sky-600 block mb-1">03</span>
+                        <p class="text-sm font-bold text-navy-950">ترتيب أهدافك وأولوياتك وتحويل طموحاتك لخطوات تنفيذية.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-right">
+                        <span class="font-en text-xs font-extrabold text-sky-600 block mb-1">04</span>
+                        <p class="text-sm font-bold text-navy-950">البدء في التفكير وفق خطة شخصية واضحة للمرحلة القادمة.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =========================================================
-         القسم الرابع: النتائج الملموسة & لمن هذا الويبينار؟ (مع الأنابيب التفاعلية)
+         القسم الرابع: تعرّف على المدرّب + آراء المشاركين في دوراتنا
          ========================================================= -->
-    <section id="outcomes" class="py-20 sm:py-24 bg-white border-b border-blue-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 items-stretch">
-                
-                <!-- العمود الأيمن: ماذا ستخرج به من هذا اللقاء؟ -->
-                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-10 border-2 border-blue-100 shadow-lg shadow-blue-900/5 flex flex-col justify-between reveal">
-                    <div>
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-royal-700 font-bold text-xs mb-4">النتائج الملموسة</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mb-2">ماذا ستخرج به من هذا اللقاء؟</h2>
-                        <p class="text-slate-600 mb-6 font-medium">ستمتلك فهمًا أوضح لكيفية:</p>
-
-                        <div class="scroll-pipe-wrapper relative">
-                            <div class="scroll-pipe-track" aria-hidden="true">
-                                <div class="scroll-pipe-fill"></div>
-                            </div>
-                            <div class="space-y-3 relative z-10">
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">تقييم واقعك الحالي.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">اكتشاف أهم جوانب القوة والتطوير لديك.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">تحديد ما تريده فعلًا من حياتك.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">بناء رؤية شخصية للمستقبل.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">ترتيب أهدافك وأولوياتك.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">تحويل طموحاتك إلى خطوات قابلة للتنفيذ.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <div class="pipe-node w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 text-navy-950 flex items-center justify-center shrink-0">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </div>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">البدء في التفكير وفق خطة شخصية واضحة.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-7 p-5 rounded-2xl bg-navy-950 text-white shadow-md">
-                        <p class="text-sm sm:text-base font-semibold leading-relaxed">
-                            الهدف ليس أن تخرج بمجرد معلومات جديدة، بل أن تبدأ بالنظر إلى حياتك <span class="text-royal-400 font-bold">بعقلية المخطط لا بعقلية المتفرج</span>.
+    <section id="instructor" class="py-20 sm:py-24 bg-transparent border-b border-sky-100 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+            
+            <!-- أولاً: تعرّف على المدرب -->
+            <div class="reveal">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
+                        MEET YOUR TRAINER
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950">
+                        عن المدرب
+                    </h2>
+                    <div class="mt-4 space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="font-bold text-sky-600 text-base sm:text-lg">
+                            مدرب ومحاضر دولي
+                        </p>
+                        <p>
+                            مدرب دولي في التخطيط والقيادة والإدارة، مهتم بتطوير الكفاءات البشرية وتعزيز المهارات الشخصية والمهنية.
+                        </p>
+                        <p>
+                            يسعى من خلال برامجه التدريبية إلى مساعدة الأفراد على اكتشاف قدراتهم، وتطوير مهاراتهم، وتحويل إمكاناتهم إلى نتائج وإنجازات ملموسة.
+                        </p>
+                        <p class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-950 font-bold text-xs sm:text-sm">
+                            <i data-lucide="globe" class="w-4 h-4 text-sky-500"></i>
+                            <span>درّب وزار وحاضر في 10 دول</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- العمود الأيسر: لمن هذا الويبينار؟ -->
-                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-10 border-2 border-blue-100 shadow-lg shadow-blue-900/5 flex flex-col justify-between reveal delay-200">
-                    <div>
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-royal-700 font-bold text-xs mb-4">الفئة المستهدفة</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mb-2">لمن هذا الويبينار؟</h2>
-                        <p class="text-slate-600 mb-6 font-medium">هذا اللقاء مناسب لكل من:</p>
-
-                        <div class="scroll-pipe-wrapper relative">
-                            <div class="scroll-pipe-track" aria-hidden="true">
-                                <div class="scroll-pipe-fill"></div>
-                            </div>
-                            <div class="space-y-3 relative z-10">
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">01</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يريد تطوير ذاته وتحسين جودة حياته.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">02</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يبحث عن وضوح الرؤية والاتجاه في حياته.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">03</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">لديه أهداف وطموحات ويريد تحقيقها.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">04</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يريد تنظيم وقته وأولوياته.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">05</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يرغب في تحقيق التوازن بين جوانب حياته.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">06</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يسعى إلى تطوير مستقبله الشخصي والمهني.</span>
-                                </div>
-                                <div class="pipe-item flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 border border-blue-100 transition-all duration-300">
-                                    <span class="pipe-node font-en text-xs font-extrabold text-navy-950 w-8 h-8 rounded-full bg-slate-100 border-2 border-blue-200 flex items-center justify-center shrink-0">07</span>
-                                    <span class="font-bold text-navy-950 text-sm sm:text-base">يريد بناء خطة واضحة للمرحلة القادمة من حياته.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-7 pt-5 border-t border-blue-100 flex items-center justify-between gap-3">
-                        <span class="text-xs font-bold text-slate-500">لا يشترط أي خبرة سابقة في التخطيط</span>
-                        <button type="button" onclick="openRegisterModal()" class="glow-btn glow-btn-cyan-blue text-xs font-bold px-5 py-2.5 shrink-0">
-                            سجّل مجانًا
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================
-         القسم الخامس: تعرّف على المدرب + آراء المشاركين في دوراتنا
-         ========================================================= -->
-    <section id="instructor" class="py-20 sm:py-24 bg-blue-50/40 blueprint-grid-light border-b border-blue-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-            
-            <!-- أولاً: تعرّف على المدرب (بطاقة تعريفية احترافية مطابقة للصورة) -->
-            <div class="reveal">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-blue-200 text-royal-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
-                        مقدّم البرنامج
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950">
-                        تعرّف على المدرب
-                    </h2>
-                </div>
-
-                <!-- بطاقة المدرب الرئيسية (ضع صورة المدرب باسم ahmed.jpg بجانب ملف index.html) -->
-                <div class="max-w-md sm:max-w-xl mx-auto rounded-[2rem] bg-gradient-to-b from-[#F4FAFF] to-white border-2 border-blue-200 p-5 sm:p-8 shadow-[0_20px_50px_rgba(4,18,43,0.08)] relative overflow-hidden text-center">
+                <!-- بطاقة المدرب الرئيسية -->
+                <div class="max-w-md sm:max-w-xl mx-auto rounded-[2rem] bg-gradient-to-b from-[#F4FAFF] to-white border-2 border-sky-200 p-5 sm:p-8 shadow-[0_20px_50px_rgba(4,30,58,0.08)] relative overflow-hidden text-center">
                     
-                    <!-- إطار صورة المدرب الكبير -->
-                    <div class="relative rounded-3xl overflow-hidden border-2 border-royal-400/70 bg-navy-950 shadow-lg aspect-[4/4.3] w-full">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-sky-400/70 bg-navy-950 shadow-lg aspect-[4/4.3] w-full">
                         <img src="ahmed.jpg"
-                             onerror="this.onerror=null;this.src='https://placehold.co/700x750/04122B/38BDF8?text=Ahmed+Redjouh';"
+                             onerror="this.onerror=null;this.src='https://placehold.co/700x750/041E3A/38BDF8?text=Ahmed+Redjouh';"
                              alt="المدرب أحمد رجوح - Ahmed Redjouh"
                              class="w-full h-full object-cover object-top">
-                        <!-- زخرفة الزوايا السفلية -->
-                        <div class="absolute bottom-0 right-0 w-10 h-10 bg-gradient-to-tl from-navy-950 via-royal-600/80 to-transparent rounded-tl-2xl pointer-events-none"></div>
-                        <div class="absolute bottom-0 left-0 w-10 h-10 bg-gradient-to-tr from-navy-950 via-royal-600/80 to-transparent rounded-tr-2xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 right-0 w-10 h-10 bg-gradient-to-tl from-navy-950 via-sky-500/80 to-transparent rounded-tl-2xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-10 h-10 bg-gradient-to-tr from-navy-950 via-sky-500/80 to-transparent rounded-tr-2xl pointer-events-none"></div>
                     </div>
 
-                    <!-- الشارات والاسم والاعتمادات -->
                     <div class="mt-5 flex flex-col items-center">
-                        <!-- شارة الدول -->
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal-700 text-xs sm:text-sm font-bold shadow-sm">
-                            <i data-lucide="globe" class="w-4 h-4 text-royal-500"></i>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs sm:text-sm font-bold shadow-sm">
+                            <i data-lucide="globe" class="w-4 h-4 text-sky-500"></i>
                             <span>درّب وزار وحاضر في 10 دول</span>
                         </div>
 
-                        <!-- شارة الصفة الكحلية -->
                         <div class="mt-3 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-navy-950 text-white text-xs sm:text-sm font-bold shadow-md">
-                            <i data-lucide="award" class="w-4 h-4 text-royal-400"></i>
+                            <i data-lucide="award" class="w-4 h-4 text-sky-400"></i>
                             <span>مدرب ومحاضر دولي</span>
                         </div>
 
-                        <!-- الاسم بالعربية والإنجليزية -->
                         <h3 class="mt-3.5 text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
                             أحمد رجوح
                         </h3>
-                        <p class="font-en text-sm sm:text-base font-bold text-royal-600 mt-0.5 tracking-wide" dir="ltr">
+                        <p class="font-en text-sm sm:text-base font-bold text-sky-600 mt-0.5 tracking-wide" dir="ltr">
                             Ahmed Redjouh
                         </p>
 
-                        <!-- التخصصات والاعتمادات -->
                         <div class="mt-4 space-y-2 text-xs sm:text-sm font-bold text-slate-700">
                             <div class="flex items-center justify-center gap-2">
-                                <span class="w-4 h-4 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0">
+                                <span class="w-4 h-4 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0">
                                     <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
                                 </span>
-                                <span>مدرب دولي في التخطيط الاستراتيجي والقيادة والإدارة</span>
+                                <span>مدرب ومؤسس أكاديمية إكسيلانس للتدريب والتعليم</span>
                             </div>
                             <div class="flex items-center justify-center gap-2">
-                                <span class="w-4 h-4 rounded-full bg-royal-500 text-white flex items-center justify-center shrink-0">
+                                <span class="w-4 h-4 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0">
                                     <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
                                 </span>
-                                <span>كوتش معتمد في الثقة بالنفس</span>
+                                <span>مدرب دولي في التخطيط والقيادة والإدارة</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- شبكة الإحصائيات الست (2 أعمدة × 3 صفوف) -->
+                    <!-- شبكة الإحصائيات الست -->
                     <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
-                        <!-- +100 دورة تدريبية -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block" dir="ltr">+100</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block" dir="ltr">+100</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block">دورة تدريبية</span>
                         </div>
 
-                        <!-- 8 سنوات خبرة في التدريب -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block">8</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block">8</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block">سنوات خبرة في التدريب</span>
                         </div>
 
-                        <!-- +5000 مستفيد من الدورات -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block" dir="ltr">+5000</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block" dir="ltr">+5000</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block">مستفيد من الدورات</span>
                         </div>
 
-                        <!-- 26 دولة مستفيدة من الدورات -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block">26</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block">26</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block">دولة مستفيدة من الدورات</span>
                         </div>
 
-                        <!-- +100 شهادة علمية وتدريبية وتقديرية -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block" dir="ltr">+100</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block" dir="ltr">+100</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block leading-snug">شهادة علمية وتدريبية وتقديرية</span>
                         </div>
 
-                        <!-- +15 مؤتمر وملتقى دولي -->
-                        <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm hover:border-royal-400 transition">
-                            <span class="font-en text-xl sm:text-2xl font-extrabold text-royal-600 block" dir="ltr">+15</span>
+                        <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm hover:border-sky-400 transition">
+                            <span class="font-en text-xl sm:text-2xl font-extrabold text-sky-600 block" dir="ltr">+15</span>
                             <span class="text-xs sm:text-sm font-bold text-navy-950 mt-1 block">مؤتمر وملتقى دولي</span>
                         </div>
                     </div>
 
-                    <!-- بطاقة القيم الأساسية السفلية -->
-                    <div class="mt-5 rounded-2xl bg-navy-950 text-white p-4 sm:p-5 border border-royal-400/40 shadow-md text-center">
-                        <div class="inline-flex items-center justify-center gap-2 text-royal-400 font-bold text-xs sm:text-sm mb-2">
+                    <div class="mt-5 rounded-2xl bg-navy-950 text-white p-4 sm:p-5 border border-sky-400/40 shadow-md text-center">
+                        <div class="inline-flex items-center justify-center gap-2 text-sky-400 font-bold text-xs sm:text-sm mb-2">
                             <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
-                            <span>قيمه الأساسية:</span>
+                            <span>اكتشف ذاتك، صمّم مستقبلك، واصنع خطتك:</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-blue-100 font-semibold leading-relaxed">
-                            الوضوح • التخطيط العملي • الأثر المستدام • التمكين الحقيقي
+                        <p class="text-xs sm:text-sm text-sky-100 font-semibold leading-relaxed">
+                            الوضوح • الاتزان • التمكين الحقيقي • الأثر المستدام
                         </p>
                     </div>
 
                 </div>
             </div>
 
-            <!-- ثانيًا: آراء بعض المشاركين في دوراتنا (سلايدر صور التعليقات ثلاثي الأبعاد) -->
+            <!-- ثانيًا: آراء بعض المشاركين في دوراتنا -->
             <div id="testimonials" class="reveal delay-100">
                 <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-blue-200 text-royal-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-bold text-xs tracking-wide mb-3 shadow-sm">
                         تجارب حقيقية
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950">
                         آراء بعض المشاركين في دوراتنا
                     </h2>
                     <p class="mt-2 text-slate-600 text-sm sm:text-base">
-                        لقطات حقيقية من انطباعات المتدربين بعد تطبيق منهجية التخطيط الاستراتيجي الشخصي
+                        لقطات حقيقية من انطباعات المتدربين بعد حضور برامج المدرب أحمد رجوح
                     </p>
                 </div>
 
@@ -1235,7 +1240,7 @@ fbq('track', 'PageView');
                         <i data-lucide="chevron-left" class="w-6 h-6 text-navy-950"></i>
                     </button>
 
-                    <div id="slideCounterBadge" class="px-4 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-en font-bold text-royal-700 shadow-sm">
+                    <div id="slideCounterBadge" class="px-4 py-1.5 rounded-full bg-white border border-sky-200 text-xs font-en font-bold text-sky-700 shadow-sm">
                         <span id="slideCounterCurrent">1</span> / <span id="slideCounterTotal">5</span>
                     </div>
 
@@ -1245,12 +1250,8 @@ fbq('track', 'PageView');
                     </button>
                 </div>
 
-                <!-- =========================================================
-                     حاوية السلايدر التفاعلية (5 صور تظهر مباشرة بدون أي مربع أزرق فارغ)
-                     ========================================================= -->
+                <!-- حاوية السلايدر التفاعلية (مجلد testimonials) -->
                 <div id="testimonialsTrack" class="relative max-w-5xl mx-auto h-[350px] sm:h-[450px] flex items-center justify-center overflow-hidden select-none">
-                    
-                    <!-- صورة التعليق 1 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/1.jpg"
                              onerror="handleTestimonialImgError(this, 1)"
@@ -1258,7 +1259,6 @@ fbq('track', 'PageView');
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
-                    <!-- صورة التعليق 2 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/2.jpg"
                              onerror="handleTestimonialImgError(this, 2)"
@@ -1266,7 +1266,6 @@ fbq('track', 'PageView');
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
-                    <!-- صورة التعليق 3 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/3.jpg"
                              onerror="handleTestimonialImgError(this, 3)"
@@ -1274,7 +1273,6 @@ fbq('track', 'PageView');
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
-                    <!-- صورة التعليق 4 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/4.jpg"
                              onerror="handleTestimonialImgError(this, 4)"
@@ -1282,23 +1280,21 @@ fbq('track', 'PageView');
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
 
-                    <!-- صورة التعليق 5 -->
                     <div class="testimonial-slide w-[270px] sm:w-[360px] rounded-2xl overflow-hidden bg-transparent">
                         <img src="testimonials/5.jpg"
                              onerror="handleTestimonialImgError(this, 5)"
                              alt="رأي مشارك في الدورة 5"
                              class="w-full max-h-[330px] sm:max-h-[430px] object-contain rounded-2xl pointer-events-none block mx-auto">
                     </div>
-
                 </div>
 
-                <!-- مؤشرات النقاط السفلية (5 نقاط) -->
+                <!-- مؤشرات النقاط السفلية -->
                 <div id="testimonialsDots" class="flex flex-wrap items-center justify-center gap-2 mt-4" dir="ltr">
-                    <button type="button" onclick="goToTestimonial(0)" aria-label="الشريحة 1" class="t-dot h-2.5 w-8 rounded-full bg-royal-500 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(1)" aria-label="الشريحة 2" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(2)" aria-label="الشريحة 3" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(3)" aria-label="الشريحة 4" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
-                    <button type="button" onclick="goToTestimonial(4)" aria-label="الشريحة 5" class="t-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300"></button>
+                    <button type="button" onclick="goToTestimonial(0)" aria-label="الشريحة 1" class="t-dot h-2.5 w-8 rounded-full bg-sky-500 transition-all duration-300"></button>
+                    <button type="button" onclick="goToTestimonial(1)" aria-label="الشريحة 2" class="t-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300"></button>
+                    <button type="button" onclick="goToTestimonial(2)" aria-label="الشريحة 3" class="t-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300"></button>
+                    <button type="button" onclick="goToTestimonial(3)" aria-label="الشريحة 4" class="t-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300"></button>
+                    <button type="button" onclick="goToTestimonial(4)" aria-label="الشريحة 5" class="t-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300"></button>
                 </div>
             </div>
 
@@ -1306,25 +1302,96 @@ fbq('track', 'PageView');
     </section>
 
     <!-- =========================================================
-         القسم السادس: الدعوة الختامية المتوهجة (خلفية بيضاء نظيفة)
+         القسم الخامس: تفاصيل الويبينار والدعوة الختامية المتوهجة
          ========================================================= -->
-    <section class="py-20 sm:py-24 bg-gradient-to-b from-white via-blue-50/50 to-white text-navy-950 relative overflow-hidden border-t border-blue-100">
-        <div class="absolute inset-0 blueprint-grid-light pointer-events-none"></div>
+    <section class="py-20 sm:py-24 bg-gradient-to-b from-transparent via-sky-50/40 to-transparent text-navy-950 relative overflow-hidden border-t border-sky-100 z-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-7 reveal">
             <h2 class="text-2xl sm:text-5xl font-extrabold leading-tight text-navy-950">
                 سجّل الآن وابدأ رحلة التخطيط لحياتك!
             </h2>
             <p class="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                لا تنتظر الظروف المثالية حتى تبدأ. المستقبل لا يُنتظر فقط، بل يُبنى خطوة بعد خطوة برؤية واضحة وخطة عملية.
+                قد لا تستطيع التحكم في كل الظروف التي تحدث حولك، لكنك تستطيع أن تكون أكثر وعيًا بالاتجاه الذي تختاره، والأهداف التي تسعى إليها، والخطوات التي تتخذها. لا تنتظر بداية سنة جديدة أو ظرفًا مثاليًا لتبدأ — ابدأ اليوم في تصميم مستقبلك.
             </p>
+
+            <!-- بطاقة تفاصيل الويبينار -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-white/95 backdrop-blur-sm border-2 border-sky-200 p-6 sm:p-8 text-right shadow-[0_20px_50px_-15px_rgba(14,165,233,0.18)] overflow-hidden relative">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-sky-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-navy-950 text-sky-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-navy-950">بطاقة معلومات الويبينار</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                        مجاني 100%
+                    </span>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <!-- العنوان -->
+                    <div class="sm:col-span-2 p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="bookmark" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">عنوان الويبينار</span>
+                            <strong class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5 block">هندسة الحياة: من اكتشاف الذات إلى تصميم المستقبل</strong>
+                        </div>
+                    </div>
+
+                    <!-- سعر الدورة -->
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 text-emerald-600 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="badge-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">سعر الدورة</span>
+                            <strong class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5 block">مجاني 100% (مقاعد محدودة)</strong>
+                        </div>
+                    </div>
+
+                    <!-- طريقة الحضور -->
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="video" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">طريقة الحضور</span>
+                            <strong class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5 block">مباشر عبر الإنترنت (Zoom)</strong>
+                        </div>
+                    </div>
+
+                    <!-- التاريخ -->
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">التاريخ</span>
+                            <strong class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5 block">الاثنين 14 ديسمبر 2026</strong>
+                        </div>
+                    </div>
+
+                    <!-- التوقيت -->
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">التوقيت</span>
+                            <strong class="text-sm sm:text-base font-extrabold text-navy-950 mt-0.5 block">الساعة 20:30 بتوقيت الجزائر</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="pt-2 flex flex-col items-center gap-3">
                 <button type="button" onclick="openRegisterModal()"
                     class="glow-btn glow-btn-cyan-blue font-bold text-base sm:text-xl px-8 sm:px-12 py-4 sm:py-5 flex items-center justify-center gap-3 w-full sm:w-auto">
-                    <span>احجز مقعدك المجاني الآن</span>
+                    <span>أريد التسجيل مجانًا</span>
                     <i data-lucide="arrow-left" class="w-6 h-6"></i>
                 </button>
-                <span class="text-xs sm:text-sm text-royal-600 font-bold">
+                <span class="text-xs sm:text-sm text-sky-600 font-bold">
                     المقاعد محدودة لضمان جودة التفاعل — المشاركة مجانية بالكامل
                 </span>
             </div>
@@ -1334,33 +1401,29 @@ fbq('track', 'PageView');
     <!-- =========================================================
          التذييل (Footer)
          ========================================================= -->
-    <footer class="bg-white border-t border-blue-100 py-12 text-slate-600">
+    <footer class="bg-white/95 backdrop-blur-sm border-t border-sky-100 py-12 text-slate-600 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <!-- شعار الأكاديمية وزر التعريف (يستخدم نفس صورة logo.png الموضوعة بجانب الملف) -->
             <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-navy-950 border border-blue-200 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
-                        <img src="logo.png"
-                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/04122B/38BDF8?text=EA';"
-                             alt="شعار أكاديمية إكسيلانس"
-                             class="w-full h-full object-cover">
-                    </div>
+                    <img src="logo.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/120x120/041E3A/38BDF8?text=EA';"
+                         alt="شعار أكاديمية إكسيلانس"
+                         class="w-11 h-11 object-contain shrink-0">
                     <div>
                         <span class="font-bold text-navy-950 block">أكاديمية إكسيلانس للتدريب والتعليم</span>
-                        <span class="font-en text-xs text-royal-600 font-semibold">Excellence Academy</span>
+                        <span class="font-en text-xs text-sky-600 font-semibold">EXCELLENCE ACADEMY FOR EDUCATION AND TRAINING</span>
                     </div>
                 </div>
                 <button type="button" onclick="openAcademyModal()" class="glow-btn glow-btn-outline-blue px-4 py-1.5 text-xs font-bold flex items-center gap-1.5 shrink-0">
-                    <i data-lucide="info" class="w-3.5 h-3.5 text-royal-500"></i>
-                    <span>ما هي إكسيلانس أكاديمي؟</span>
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-sky-500"></i>
+                    <span>عن أكاديمية إكسيلانس</span>
                 </button>
             </div>
 
-            <!-- قسم منصاتنا (إنستقرام - تيك توك - فيسبوك) -->
+            <!-- منصاتنا -->
             <div class="flex flex-col items-center gap-2.5">
-                <span class="text-xs font-bold tracking-wider text-royal-700">منصاتنا</span>
+                <span class="text-xs font-bold tracking-wider text-sky-700">منصاتنا</span>
                 <div class="flex items-center gap-3">
-                    <!-- إنستقرام (Instagram) -->
                     <a href="https://www.instagram.com/excellence_academya?avpt=MTdqMXhycGQ3cXJ4aw==" target="_blank" rel="noopener noreferrer" aria-label="إنستقرام"
                        class="glow-btn glow-btn-outline-blue w-10 h-10 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1370,7 +1433,6 @@ fbq('track', 'PageView');
                         </svg>
                     </a>
 
-                    <!-- تيك توك (TikTok) -->
                     <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="تيك توك"
                        class="glow-btn glow-btn-outline-blue w-10 h-10 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="currentColor">
@@ -1378,7 +1440,6 @@ fbq('track', 'PageView');
                         </svg>
                     </a>
 
-                    <!-- فيسبوك (Facebook) -->
                     <a href="https://www.facebook.com/share/1cFtGYNAM4/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"
                        class="glow-btn glow-btn-outline-blue w-10 h-10 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1388,7 +1449,6 @@ fbq('track', 'PageView');
                 </div>
             </div>
 
-            <!-- حقوق النشر -->
             <p class="text-xs text-slate-500 text-center md:text-left">
                 © جميع الحقوق محفوظة — ويبينار هندسة الحياة | تقديم المدرب أحمد رجوح
             </p>
@@ -1399,15 +1459,14 @@ fbq('track', 'PageView');
          النافذة المنبثقة الأولى: نموذج التسجيل المجاني
          ========================================================= -->
     <div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-md p-4 overflow-y-auto">
-        <div id="registerModalContent" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-[0_25px_70px_rgba(4,18,43,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-blue-200 text-navy-950 my-auto">
+        <div id="registerModalContent" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-[0_25px_70px_rgba(4,30,58,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-sky-200 text-navy-950 my-auto">
             
             <div class="bg-navy-950 px-6 sm:px-7 py-6 text-white relative overflow-hidden">
-                <div class="absolute inset-0 blueprint-grid-dark opacity-40"></div>
                 <div class="relative z-10 flex items-start justify-between gap-4">
                     <div>
-                        <span class="font-en text-[10px] font-bold tracking-[0.22em] text-royal-400 uppercase block mb-1">FREE WEBINAR ACCESS</span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">احجز مقعدك المجاني</h3>
-                        <p class="text-xs text-blue-200 mt-1">أدخل بياناتك لإرسال رابط الدخول وتفاصيل البث</p>
+                        <span class="font-en text-[10px] font-bold tracking-[0.22em] text-sky-400 uppercase block mb-1">FREE ZOOM WEBINAR</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">احجز مقعدك المجاني الآن</h3>
+                        <p class="text-xs text-sky-200 mt-1">أدخل بياناتك لإرسال رابط Zoom وبطاقة حضورك الرسمية</p>
                     </div>
                     <button type="button" onclick="closeRegisterModal()" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition shrink-0">
                         <i data-lucide="x" class="w-5 h-5"></i>
@@ -1418,42 +1477,42 @@ fbq('track', 'PageView');
             <div class="p-6 sm:p-7">
                 <form id="registrationForm" class="space-y-4">
                     <div>
-                        <label for="fullName" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">الاسم الكامل <span class="text-royal-500">*</span></label>
+                        <label for="fullName" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">الاسم الكامل <span class="text-sky-500">*</span></label>
                         <div class="relative">
                             <input type="text" id="fullName" required placeholder="مثال: محمد أمين بن علي"
-                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-blue-200 focus:border-royal-500 focus:ring-4 focus:ring-royal-500/15 outline-none transition text-sm bg-blue-50/30 focus:bg-white text-navy-950 font-medium">
-                            <i data-lucide="user" class="w-4 h-4 text-royal-500 absolute right-4 top-4"></i>
+                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition text-sm bg-sky-50/30 focus:bg-white text-navy-950 font-medium">
+                            <i data-lucide="user" class="w-4 h-4 text-sky-500 absolute right-4 top-4"></i>
                         </div>
                     </div>
 
                     <div>
-                        <label for="email" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">البريد الإلكتروني <span class="text-royal-500">*</span></label>
+                        <label for="email" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">البريد الإلكتروني <span class="text-sky-500">*</span></label>
                         <div class="relative">
                             <input type="email" id="email" required placeholder="example@domain.com" dir="ltr"
-                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-blue-200 focus:border-royal-500 focus:ring-4 focus:ring-royal-500/15 outline-none transition text-sm bg-blue-50/30 focus:bg-white text-navy-950 font-medium text-right">
-                            <i data-lucide="mail" class="w-4 h-4 text-royal-500 absolute right-4 top-4"></i>
+                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition text-sm bg-sky-50/30 focus:bg-white text-navy-950 font-medium text-right">
+                            <i data-lucide="mail" class="w-4 h-4 text-sky-500 absolute right-4 top-4"></i>
                         </div>
                     </div>
 
                     <div>
-                        <label for="whatsapp" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">رقم الواتساب (لإرسال رابط الدخول) <span class="text-royal-500">*</span></label>
+                        <label for="whatsapp" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">رقم الواتساب (لإرسال رابط Zoom) <span class="text-sky-500">*</span></label>
                         <div class="relative">
                             <input type="tel" id="whatsapp" required placeholder="05XX XX XX XX" dir="ltr"
-                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-blue-200 focus:border-royal-500 focus:ring-4 focus:ring-royal-500/15 outline-none transition text-sm bg-blue-50/30 focus:bg-white text-navy-950 font-medium text-right">
-                            <i data-lucide="phone" class="w-4 h-4 text-royal-500 absolute right-4 top-4"></i>
+                                class="w-full pl-4 pr-11 py-3.5 rounded-xl border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition text-sm bg-sky-50/30 focus:bg-white text-navy-950 font-medium text-right">
+                            <i data-lucide="phone" class="w-4 h-4 text-sky-500 absolute right-4 top-4"></i>
                         </div>
                     </div>
 
                     <div>
-                        <label for="goal" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">ما الذي تركز عليه حاليًا؟</label>
+                        <label for="goal" class="block text-xs font-bold text-navy-950 uppercase tracking-wide mb-2">أولويتك الكبرى في هذه المرحلة</label>
                         <div class="relative">
-                            <select id="goal" class="w-full px-4 py-3.5 rounded-xl border border-blue-200 focus:border-royal-500 focus:ring-4 focus:ring-royal-500/15 outline-none transition text-sm bg-blue-50/30 focus:bg-white text-navy-950 font-medium appearance-none">
-                                <option value="بناء رؤية شخصية واضحة">بناء رؤية شخصية واضحة للمستقبل</option>
-                                <option value="ترتيب الأولويات واتخاذ القرارات">ترتيب الأولويات واتخاذ القرارات</option>
-                                <option value="تحقيق التوازن في عجلة الحياة">تحقيق التوازن بين جوانب الحياة</option>
-                                <option value="تحويل الطموحات إلى خطة تنفيذية">تحويل الطموحات إلى خطة تنفيذية (90 يوم)</option>
+                            <select id="goal" class="w-full px-4 py-3.5 rounded-xl border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition text-sm bg-sky-50/30 focus:bg-white text-navy-950 font-medium appearance-none">
+                                <option value="وضوح الرؤية والأهداف">تحديد الرؤية وصياغة أهدافي بوضوح</option>
+                                <option value="التوازن بين العمل والحياة">تحقيق التوازن بين عملي وحياتي الشخصية</option>
+                                <option value="تنظيم الوقت والأولويات">التخلص من التشتت وإدارة أولوياتي بفعالية</option>
+                                <option value="التطوير المهني والمالي">بناء خطة نمو مهني ومالي مستدامة</option>
                             </select>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-royal-500 absolute left-4 top-4 pointer-events-none"></i>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-sky-500 absolute left-4 top-4 pointer-events-none"></i>
                         </div>
                     </div>
 
@@ -1463,12 +1522,12 @@ fbq('track', 'PageView');
                         <i data-lucide="arrow-left" class="w-5 h-5"></i>
                     </button>
 
-                    <div class="pt-3 border-t border-blue-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <div class="pt-3 border-t border-sky-100 flex items-center justify-between text-[11px] text-slate-500">
                         <span class="flex items-center gap-1.5">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-royal-500"></i>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-sky-500"></i>
                             بياناتك سرية ومحمية
                         </span>
-                        <span class="font-bold text-royal-600">تأكيد فوري</span>
+                        <span class="font-bold text-sky-600">تأكيد فوري</span>
                     </div>
                 </form>
             </div>
@@ -1480,30 +1539,29 @@ fbq('track', 'PageView');
          النافذة المنبثقة الثانية: تأكيد التسجيل + مجموعة واتساب + استلام بطاقة التسجيل
          ========================================================= -->
     <div id="whatsappModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-md p-4 overflow-y-auto">
-        <div id="whatsappModalContent" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-[0_25px_70px_rgba(4,18,43,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-blue-200 text-navy-950 my-auto">
+        <div id="whatsappModalContent" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-[0_25px_70px_rgba(4,30,58,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-sky-200 text-navy-950 my-auto">
             
             <div class="bg-navy-950 p-6 sm:p-7 text-center text-white relative overflow-hidden">
-                <div class="absolute inset-0 blueprint-grid-dark opacity-40"></div>
                 <button type="button" onclick="closeWhatsappModal()" aria-label="إغلاق النافذة" class="absolute top-4 left-4 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition shrink-0">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
                 <div class="relative z-10">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-royal-500 text-white flex items-center justify-center mx-auto mb-3 shadow-[0_0_25px_rgba(14,165,233,0.65)]">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-500 text-white flex items-center justify-center mx-auto mb-3 shadow-[0_0_25px_rgba(14,165,233,0.65)]">
                         <i data-lucide="check" class="w-8 h-8 sm:w-9 sm:h-9 stroke-[3]"></i>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold">تم تأكيد تسجيلك بنجاح!</h3>
-                    <p class="text-xs text-royal-300 mt-1">انضم لمجموعة الواتساب واستلم بطاقة تسجيلك الرسمية</p>
+                    <p class="text-xs text-sky-300 mt-1">انضم إلى مجموعة الواتساب واستلم بطاقة تسجيلك الرسمية</p>
                 </div>
             </div>
 
             <div class="p-5 sm:p-7 text-center space-y-4">
                 <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    أهلاً بك <span id="userNameDisplay" class="font-bold text-royal-600"></span> في ويبينار <strong class="text-navy-950">"هندسة الحياة"</strong>. الخطوة التالية هي الانضمام إلى مجموعة المشتركين ثم استلام بطاقة دخولك الخاصة:
+                    أهلاً بك <span id="userNameDisplay" class="font-bold text-sky-600"></span> في ويبينار <strong class="text-navy-950">"هندسة الحياة"</strong>. الخطوة التالية هي الانضمام إلى مجموعة المشتركين ثم استلام بطاقة دخولك الخاصة:
                 </p>
 
-                <!-- 1. زر الانضمام إلى مجموعة الواتساب باللون الأخضر -->
+                <!-- زر الانضمام إلى مجموعة الواتساب باللون الأخضر -->
                 <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
-                    <a id="whatsappGroupLink" href="https://chat.whatsapp.com/Ew3Xcs02lnFJwzQjHEvuQS?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                    <a id="whatsappGroupLink" onclick="trackWhatsappJoin()" href="https://chat.whatsapp.com/Ki583Wl9u2U7UULqYjjZzW?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"
                         class="glow-btn glow-btn-whatsapp w-full font-bold text-xs sm:text-base py-3.5 sm:py-4 px-5 flex items-center justify-center gap-2.5">
                         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
@@ -1513,16 +1571,16 @@ fbq('track', 'PageView');
                     </a>
                 </div>
 
-                <!-- 2. ميزة استلام وحفظ بطاقة التسجيل الخاصة بالمشترك -->
-                <div class="p-4 rounded-2xl bg-gradient-to-b from-slate-50 to-white border-2 border-blue-200 space-y-3">
+                <!-- ميزة استلام بطاقة التسجيل -->
+                <div class="p-4 rounded-2xl bg-gradient-to-b from-slate-50 to-white border-2 border-sky-200 space-y-3">
                     <div class="flex items-center justify-between text-right">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-royal-400 flex items-center justify-center shrink-0 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-sky-400 flex items-center justify-center shrink-0 shadow-sm">
                                 <i data-lucide="ticket" class="w-5 h-5"></i>
                             </div>
                             <div>
                                 <span class="text-xs sm:text-sm font-extrabold text-navy-950 block">بطاقة التسجيل الرسمية (VIP Pass)</span>
-                                <span id="ticketIdPreview" class="font-en text-[11px] font-bold text-royal-600 block" dir="ltr">ID: #EA-2026</span>
+                                <span id="ticketIdPreview" class="font-en text-[11px] font-bold text-sky-600 block" dir="ltr">ID: #EA-2026</span>
                             </div>
                         </div>
                         <span id="ticketSavedBadge" class="hidden px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold border border-emerald-200">
@@ -1530,26 +1588,25 @@ fbq('track', 'PageView');
                         </span>
                     </div>
 
-                    <!-- معاينة مصغّرة لبطاقة التسجيل -->
-                    <div id="registrationCardPreview" class="hidden rounded-2xl overflow-hidden border border-royal-400/50 shadow-md bg-navy-950">
+                    <div id="registrationCardPreview" class="hidden rounded-2xl overflow-hidden border border-sky-400/50 shadow-md bg-navy-950">
                         <img id="generatedTicketImage" src="" alt="بطاقة التسجيل في ويبينار هندسة الحياة" class="w-full h-auto block">
-                        <p class="text-[11px] text-blue-200 bg-navy-900/90 py-2 px-3 border-t border-royal-400/20">
-                            يمكنك الضغط مطولاً على البطاقة لحفظها في الصور أو استخدام الزر أدناه
-                        </p>
                     </div>
 
-                    <!-- زر استلام بطاقة التسجيل (يفتح واجهة عرض البطاقة الكاملة) -->
                     <button type="button" id="claimTicketBtn" onclick="openTicketFullView()"
                         class="glow-btn glow-btn-outline-blue w-full font-bold text-xs sm:text-sm py-3.5 px-4 flex items-center justify-center gap-2">
-                        <i data-lucide="ticket" class="w-4 h-4 text-royal-600"></i>
+                        <i data-lucide="ticket" class="w-4 h-4 text-sky-600"></i>
                         <span id="claimTicketBtnText">استلام بطاقة التسجيل</span>
                     </button>
                 </div>
 
-                <div class="bg-slate-50 rounded-2xl p-3.5 text-right text-xs border border-blue-100 space-y-1.5">
+                <div class="bg-slate-50 rounded-2xl p-3.5 text-right text-xs border border-sky-100 space-y-1.5">
                     <div class="flex justify-between">
                         <span class="text-slate-500">الموعد المباشر:</span>
-                        <span class="font-bold text-navy-950">يوم الاثنين القادم — الساعة 20:00</span>
+                        <span class="font-bold text-navy-950">الاثنين 14 ديسمبر 2026 — 20:30 (الجزائر)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">المكان:</span>
+                        <span class="font-bold text-navy-950">مباشر عبر تطبيق Zoom</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-slate-500">المدرب:</span>
@@ -1557,7 +1614,7 @@ fbq('track', 'PageView');
                     </div>
                 </div>
 
-                <button type="button" onclick="closeWhatsappModal()" class="text-xs font-bold text-slate-400 hover:text-royal-600 transition">
+                <button type="button" onclick="closeWhatsappModal()" class="text-xs font-bold text-slate-400 hover:text-sky-600 transition">
                     إغلاق النافذة
                 </button>
             </div>
@@ -1566,62 +1623,66 @@ fbq('track', 'PageView');
     </div>
 
     <!-- =========================================================
-         النافذة المنبثقة الرابعة: عرض بطاقة التسجيل كاملة مع زر التحميل في الأسفل
+         النافذة المنبثقة الثالثة: عرض بطاقة التسجيل كاملة مع زر التحميل وزر واتساب بجانبه
          ========================================================= -->
     <div id="ticketViewerModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-navy-950/90 backdrop-blur-lg p-3 sm:p-6 overflow-y-auto">
         <div id="ticketViewerModalContent" class="max-w-2xl w-full flex flex-col items-center transform transition-all duration-300 scale-95 opacity-0 my-auto">
             
-            <!-- شريط علوي للعودة المباشرة لنافذة الواتساب -->
             <div class="w-full flex items-center justify-between mb-3 px-1">
                 <button type="button" onclick="returnToWhatsappModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-royal-400"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-sky-400"></i>
                     <span>رجوع</span>
                 </button>
-                <span class="text-xs font-bold text-royal-300">بطاقة الحضور الرسمية — VIP Pass</span>
+                <span class="text-xs font-bold text-sky-300">بطاقة الحضور الرسمية — VIP Pass</span>
             </div>
 
-            <!-- حاوية البطاقة الكاملة مع زر التحميل في منتصف أسفل الصورة -->
-            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-royal-400 shadow-[0_25px_70px_rgba(14,165,233,0.35)] bg-navy-950">
+            <div class="relative w-full rounded-3xl overflow-hidden border-2 border-sky-400 shadow-[0_25px_70px_rgba(14,165,233,0.35)] bg-navy-950">
                 <img id="fullTicketImage" src="" alt="بطاقة التسجيل في ويبينار هندسة الحياة" class="w-full h-auto block">
-                
-                <!-- تدرج خفيف في أسفل الصورة لإبراز زر التحميل -->
-                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent pointer-events-none"></div>
-
-                <!-- زر "تحميل البطاقة" في منتصف أسفل الصورة تمامًا -->
-                <div class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center w-max max-w-[90%]">
-                    <button type="button" id="downloadTicketToPhoneBtn" onclick="downloadTicketAndReturn()"
-                        class="glow-btn glow-btn-cyan-blue font-bold text-xs sm:text-base px-6 sm:px-9 py-2.5 sm:py-3.5 flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(14,165,233,0.65)]">
-                        <i data-lucide="download" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                        <span>تحميل البطاقة</span>
-                    </button>
-                </div>
             </div>
 
-            <p class="mt-3 text-[11px] sm:text-xs text-blue-200/90 text-center">
-                اضغط على <strong class="text-white">«تحميل البطاقة»</strong> لحفظ الصورة في معرض الهاتف والعودة للنافذة السابقة
-            </p>
+            <!-- تنبيه مهم باللغة العربية الفصحى -->
+            <div class="mt-3.5 w-full rounded-2xl bg-amber-500/15 border border-amber-400/50 px-4 py-2.5 flex items-center justify-center gap-2 text-center">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                <p class="text-xs sm:text-sm font-bold text-amber-200">
+                    تنبيه مهم: لا تنسَ الانضمام إلى مجموعة واتساب لاستلام رابط الدخول إلى الجلسة والتحديثات!
+                </p>
+            </div>
+
+            <!-- زرا التحميل والانضمام إلى مجموعة واتساب جنبًا إلى جنب -->
+            <div class="mt-3.5 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" id="downloadTicketToPhoneBtn" onclick="downloadTicketAndReturn()"
+                    class="glow-btn glow-btn-cyan-blue font-bold text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 w-full sm:w-1/2">
+                    <i data-lucide="download" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span>تحميل البطاقة</span>
+                </button>
+
+                <a onclick="trackWhatsappJoin()" href="https://chat.whatsapp.com/Ki583Wl9u2U7UULqYjjZzW?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"
+                    class="glow-btn glow-btn-whatsapp font-bold text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 w-full sm:w-1/2">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>الانضمام إلى مجموعة واتساب</span>
+                    <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                </a>
+            </div>
         </div>
     </div>
 
     <!-- =========================================================
-         النافذة المنبثقة الثالثة: ما هي أكاديمية إكسيلانس؟
+         النافذة المنبثقة الرابعة: عن أكاديمية إكسيلانس
          ========================================================= -->
     <div id="academyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-md p-4 overflow-y-auto">
-        <div id="academyModalContent" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-[0_25px_70px_rgba(4,18,43,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-blue-200 text-navy-950 my-auto">
+        <div id="academyModalContent" class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-[0_25px_70px_rgba(4,30,58,0.35)] transform transition-all duration-300 scale-95 opacity-0 border-2 border-sky-200 text-navy-950 my-auto">
             <div class="bg-navy-950 px-6 sm:px-7 py-6 text-white relative overflow-hidden">
-                <div class="absolute inset-0 blueprint-grid-dark opacity-40"></div>
                 <div class="relative z-10 flex items-start justify-between gap-4">
                     <div class="flex items-center gap-3.5">
-                        <!-- مكان شعار الأكاديمية (يقرأ تلقائيًا من ملف logo.png بجانب index.html) -->
-                        <div class="w-12 h-12 rounded-2xl bg-navy-900 border border-royal-400/50 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
-                            <img src="logo.png"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/120x120/04122B/38BDF8?text=EA';"
-                                 alt="شعار أكاديمية إكسيلانس"
-                                 class="w-full h-full object-cover">
-                        </div>
+                        <img src="logo.png"
+                             onerror="this.onerror=null;this.src='https://placehold.co/120x120/041E3A/38BDF8?text=EA';"
+                             alt="شعار أكاديمية إكسيلانس"
+                             class="w-12 h-12 object-contain shrink-0">
                         <div>
-                            <span class="font-en text-[10px] font-bold tracking-[0.22em] text-royal-400 uppercase block">EXCELLENCE ACADEMY</span>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white">ما هي أكاديمية إكسيلانس؟</h3>
+                            <span class="font-en text-[10px] font-bold tracking-[0.22em] text-sky-400 uppercase block">EXCELLENCE ACADEMY</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white">عن أكاديمية إكسيلانس</h3>
                         </div>
                     </div>
                     <button type="button" onclick="closeAcademyModal()" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition shrink-0">
@@ -1632,21 +1693,21 @@ fbq('track', 'PageView');
 
             <div class="p-6 sm:p-8 space-y-6">
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    <strong class="text-navy-950 font-bold">أكاديمية إكسيلانس للتدريب والتعليم (Excellence Academy)</strong> هي مؤسسة تدريبية متخصصة في تمكين الأفراد وتطوير مهاراتهم القيادية والشخصية والمهنية، من خلال برامج عملية وأدوات تطبيقية حديثة تساعدهم على الانتقال من التفكير النظري إلى التخطيط الاستراتيجي والتنفيذ الفعّال.
+                    <strong class="text-navy-950 font-bold">أكاديمية إكسيلانس للتدريب والتعليم (Excellence Academy)</strong> هي مؤسسة تدريبية متخصصة في تمكين الأفراد وتطوير مهاراتهم القيادية والشخصية والمهنية، من خلال برامج عملية وأدوات تطبيقية حديثة تساعدهم على بناء حياة متوازنة وواضحة الأهداف.
                 </p>
 
                 <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1.5">
-                        <div class="flex items-center gap-2 text-royal-600 font-bold text-sm">
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                        <div class="flex items-center gap-2 text-sky-600 font-bold text-sm">
                             <i data-lucide="compass" class="w-4 h-4"></i>
                             <span>رؤيتنا</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            بناء جيل واعٍ يمتلك أدوات التخطيط الاستراتيجي وصناعة القرار لتصميم مستقبله بثقة واتزان.
+                            بناء جيل واعٍ يمتلك أدوات التخطيط والتطوير الذاتي لصناعة أثر مستدام في حياته ومجتمعه.
                         </p>
                     </div>
-                    <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1.5">
-                        <div class="flex items-center gap-2 text-royal-600 font-bold text-sm">
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                        <div class="flex items-center gap-2 text-sky-600 font-bold text-sm">
                             <i data-lucide="target" class="w-4 h-4"></i>
                             <span>رسالتنا</span>
                         </div>
@@ -1656,10 +1717,10 @@ fbq('track', 'PageView');
                     </div>
                 </div>
 
-                <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-blue-100">
-                    <span class="text-xs text-royal-700 font-bold">اكتشف ذاتك، صمّم مستقبلك، واصنع خطتك.</span>
+                <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-sky-100">
+                    <span class="text-xs text-sky-700 font-bold">اكتشف ذاتك، صمّم مستقبلك، واصنع خطتك.</span>
                     <button type="button" onclick="closeAcademyModal(); openRegisterModal();" class="glow-btn glow-btn-cyan-blue px-7 py-3 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 w-full sm:w-auto">
-                        <span>سجّل في الويبينار مجانًا</span>
+                        <span>أريد التسجيل مجانًا</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1673,6 +1734,27 @@ fbq('track', 'PageView');
     <script>
         lucide.createIcons();
 
+        // تتبع حدث الانضمام لمجموعة واتساب في Meta Pixel
+        function trackWhatsappJoin() {
+            if (typeof fbq === 'function') {
+                fbq('track', 'CompleteRegistration', {
+                    content_name: 'WhatsApp Group Join - Life Engineering',
+                    status: 'joined'
+                });
+            }
+        }
+
+        // تشغيل الفيديو التعريفي عند الضغط على الغطاء
+        function startIntroVideo() {
+            const overlay = document.getElementById('videoPlayOverlay');
+            const video = document.getElementById('academyIntroVideo');
+            if (overlay) overlay.classList.add('hidden');
+            if (video) {
+                video.muted = false;
+                video.play().catch(() => {});
+            }
+        }
+
         const scrollProgress = document.getElementById('scrollProgress');
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -1682,12 +1764,11 @@ fbq('track', 'PageView');
             }
         });
 
-        // تطبيق حركات التمرير الديناميكية على جميع العناوين والفقرات وعناصر القوائم تلقائيًا
         const textTargets = document.querySelectorAll(
-            'section h1, section h2, section h3, section p, section li, #outcomes .space-y-3 > div'
+            'section h1, section h2, section h3, section p, section li'
         );
         textTargets.forEach((el) => {
-            if (!el.closest('.reveal.active') && !el.closest('#testimonialsTrack')) {
+            if (!el.closest('.reveal.active') && !el.closest('#testimonialsTrack') && !el.closest('#videoPlayOverlay')) {
                 el.classList.add('text-animate');
                 const siblings = Array.from(el.parentElement ? el.parentElement.children : []);
                 const idx = siblings.indexOf(el);
@@ -1712,17 +1793,8 @@ fbq('track', 'PageView');
 
         document.querySelectorAll('.reveal, .text-animate').forEach(el => revealObserver.observe(el));
 
-        function getNextMondayTarget() {
-            const now = new Date();
-            const target = new Date(now);
-            const day = now.getDay();
-            const daysUntilMonday = (8 - day) % 7;
-            target.setDate(now.getDate() + (daysUntilMonday === 0 && now.getHours() >= 20 ? 7 : daysUntilMonday));
-            target.setHours(20, 0, 0, 0);
-            return target;
-        }
-
-        const targetDate = getNextMondayTarget();
+        // مؤقت العد التنازلي لموعد الدورة: الاثنين 14 ديسمبر 2026 الساعة 20:30 بتوقيت الجزائر (UTC+1)
+        const targetDate = new Date('2026-12-14T20:30:00+01:00');
         const TOTAL_CIRCLE = 263.89;
 
         function setRingProgress(id, value, max) {
@@ -1757,7 +1829,7 @@ fbq('track', 'PageView');
             updateDigit('cd-minutes', minutes);
             updateDigit('cd-seconds', seconds);
 
-            setRingProgress('ring-days', days, 7);
+            setRingProgress('ring-days', Math.min(days, 30), 30);
             setRingProgress('ring-hours', hours, 24);
             setRingProgress('ring-minutes', minutes, 60);
             setRingProgress('ring-seconds', seconds, 60);
@@ -1798,23 +1870,23 @@ fbq('track', 'PageView');
         window.addEventListener('resize', updateScrollPipes);
         updateScrollPipes();
 
-        // تشخيص الواقع التفاعلي
+        // تفاعل بطاقات التشخيص الخمس
         function toggleChallengeCard(card) {
             card.classList.toggle('selected-challenge');
             const badge = card.querySelector('.check-badge');
             const circle = card.querySelector('.check-circle');
 
             if (card.classList.contains('selected-challenge')) {
-                card.classList.add('border-royal-500', 'bg-blue-50/40');
+                card.classList.add('border-sky-500', 'bg-sky-50/40');
                 if (badge) {
-                    badge.className = 'check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-royal-500 text-white border border-royal-500 transition-all';
+                    badge.className = 'check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-sky-500 text-white border border-sky-500 transition-all';
                 }
                 if (circle) {
                     circle.innerHTML = '✓';
-                    circle.className = 'check-circle w-3.5 h-3.5 rounded-full bg-white text-royal-600 text-[10px] font-extrabold flex items-center justify-center';
+                    circle.className = 'check-circle w-3.5 h-3.5 rounded-full bg-white text-sky-600 text-[10px] font-extrabold flex items-center justify-center';
                 }
             } else {
-                card.classList.remove('border-royal-500', 'bg-blue-50/40');
+                card.classList.remove('border-sky-500', 'bg-sky-50/40');
                 if (badge) {
                     badge.className = 'check-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all';
                 }
@@ -1829,11 +1901,11 @@ fbq('track', 'PageView');
             const feedbackText = document.getElementById('diagnosisFeedbackText');
 
             if (selectedCount > 0 && statusPill && feedbackText) {
-                statusPill.textContent = `اخترت ${selectedCount} من 5`;
-                feedbackText.innerHTML = `وجود <strong class="text-royal-400">${selectedCount} تحديات</strong> من هذه القائمة يعني أن هذا اللقاء صُمم خصيصًا ليمنحك الخارطة العملية لتجاوزها.`;
+                statusPill.textContent = `تم تحديد ${selectedCount} من 5 حالات`;
+                feedbackText.innerHTML = `لقد حددت <strong>${selectedCount}</strong> حالات تنطبق عليك. في ويبينار <strong class="text-sky-400">هندسة الحياة</strong> سنأخذك من اكتشاف الذات إلى تصميم خطة عملية واضحة.`;
             } else if (statusPill && feedbackText) {
-                statusPill.textContent = 'نقطة التحول';
-                feedbackText.innerHTML = 'المشكلة غالبًا ليست في نقص القدرات، بل في غياب <strong class="text-royal-400">الخطة الشخصية الواضحة</strong>. وهذا بالضبط ما سنعمل عليه معًا.';
+                statusPill.textContent = 'التوصية الهندسية';
+                feedbackText.innerHTML = 'لا يشترط امتلاك أي خبرة سابقة في التخطيط الاستراتيجي؛ سنأخذك في رحلة عملية واضحة من <strong class="text-sky-400">اكتشاف الذات إلى تصميم المستقبل</strong>.';
             }
         }
 
@@ -1865,37 +1937,28 @@ fbq('track', 'PageView');
             canvas.height = 640;
             const ctx = canvas.getContext('2d');
 
-            // خلفية البطاقة الكحلية الفاخرة
             const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            bgGrad.addColorStop(0, '#04122B');
-            bgGrad.addColorStop(0.5, '#071E46');
-            bgGrad.addColorStop(1, '#04122B');
+            bgGrad.addColorStop(0, '#041E3A');
+            bgGrad.addColorStop(0.5, '#072A4F');
+            bgGrad.addColorStop(1, '#041E3A');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // شبكة هندسية خفيفة
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
-            ctx.lineWidth = 1;
-            for (let x = 0; x < canvas.width; x += 45) {
-                ctx.beginPath();
-                ctx.moveTo(x, 0);
-                ctx.lineTo(x, canvas.height);
-                ctx.stroke();
-            }
-            for (let y = 0; y < canvas.height; y += 45) {
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.lineTo(canvas.width, y);
-                ctx.stroke();
-            }
+            // زخرفة دوائر ناعمة داخل البطاقة بدل المربعات
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(140, 140, 95, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(canvas.width - 140, canvas.height - 140, 115, 0, Math.PI * 2);
+            ctx.stroke();
 
-            // إطار خارجي مضيء
             drawRoundedRect(ctx, 28, 28, canvas.width - 56, canvas.height - 56, 32);
             ctx.strokeStyle = '#38BDF8';
             ctx.lineWidth = 3;
             ctx.stroke();
 
-            // الشريط العلوي للبطاقة
             ctx.fillStyle = '#38BDF8';
             ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'left';
@@ -1906,24 +1969,21 @@ fbq('track', 'PageView');
             ctx.textAlign = 'right';
             ctx.fillText('أكاديمية إكسيلانس للتدريب والتعليم', canvas.width - 64, 88);
 
-            // خط فاصل
             ctx.strokeStyle = 'rgba(125, 211, 252, 0.25)';
             ctx.beginPath();
             ctx.moveTo(64, 118);
             ctx.lineTo(canvas.width - 64, 118);
             ctx.stroke();
 
-            // عنوان الدورة
             ctx.fillStyle = '#7DD3FC';
             ctx.font = 'bold 26px "IBM Plex Sans Arabic", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('بطاقة حضور رسمية — ويبينار مجاني 100%', canvas.width / 2, 175);
+            ctx.fillText('بطاقة حضور رسمية — التخطيط الاستراتيجي الشخصي (Zoom)', canvas.width / 2, 175);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 42px "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText('كيف نحول أفكارنا إلى مشاريع ناجحة', canvas.width / 2, 235);
+            ctx.font = 'bold 46px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText('ويبينار هندسة الحياة', canvas.width / 2, 235);
 
-            // مربع اسم المشترك
             drawRoundedRect(ctx, 140, 275, canvas.width - 280, 125, 24);
             ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
             ctx.fill();
@@ -1939,14 +1999,12 @@ fbq('track', 'PageView');
             ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
             ctx.fillText(participantName || 'مشارك مميز', canvas.width / 2, 372);
 
-            // تفاصيل الموعد والمدرب
             ctx.fillStyle = '#E0F2FE';
-            ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+            ctx.font = 'bold 23px "IBM Plex Sans Arabic", sans-serif';
             ctx.textAlign = 'right';
             ctx.fillText('تقديم المدرب: أحمد رجوح', canvas.width - 74, 470);
-            ctx.fillText('الموعد: يوم الاثنين القادم — 20:00 مساءً', canvas.width - 74, 515);
+            ctx.fillText('الموعد: الاثنين 14 ديسمبر 2026 — 20:30 (الجزائر)', canvas.width - 74, 515);
 
-            // رقم التذكرة
             ctx.fillStyle = '#38BDF8';
             ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'left';
@@ -1989,7 +2047,6 @@ fbq('track', 'PageView');
             if (!generatedTicketDataUrl) return;
 
             try {
-                // محاولة استخدام مشاركة الهاتف لحفظ الصورة مباشرة في معرض الصور (iOS / Android)
                 const response = await fetch(generatedTicketDataUrl);
                 const blob = await response.blob();
                 const file = new File([blob], `VIP-Pass-${currentTicketCode}.png`, { type: 'image/png' });
@@ -2030,7 +2087,7 @@ fbq('track', 'PageView');
             document.body.removeChild(link);
         }
 
-        // سلايدر آراء المشاركين ثلاثي الأبعاد (بدون مربعات زرقاء فارغة + كشف تلقائي للصور)
+        // سلايدر آراء المشاركين ثلاثي الأبعاد
         let slides = Array.from(document.querySelectorAll('.testimonial-slide'));
         let dots = Array.from(document.querySelectorAll('.t-dot'));
         let currentSlide = 0;
@@ -2051,8 +2108,8 @@ fbq('track', 'PageView');
                     btn.setAttribute('aria-label', `الشريحة ${idx + 1}`);
                     btn.onclick = () => goToTestimonial(idx);
                     btn.className = idx === currentSlide
-                        ? 't-dot h-2.5 w-8 rounded-full bg-royal-500 transition-all duration-300'
-                        : 't-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300';
+                        ? 't-dot h-2.5 w-8 rounded-full bg-sky-500 transition-all duration-300'
+                        : 't-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300';
                     dotsContainer.appendChild(btn);
                 });
                 dots = Array.from(dotsContainer.querySelectorAll('.t-dot'));
@@ -2062,16 +2119,14 @@ fbq('track', 'PageView');
             renderTestimonials();
         }
 
-        // تجربة المسارات المختلفة للصورة قبل إخفائها حتى لا يظهر أي مربع أزرق فارغ
         function handleTestimonialImgError(img, num) {
             const step = Number(img.dataset.fallbackStep || 0);
             const candidates = [
                 `testimonials/${num}.png`,
                 `testimonials/${num}.jpeg`,
                 `testimonials/${num}.webp`,
-                `${num}.jpg`,
-                `${num}.png`,
-                `${num}.jpeg`
+                `testimonials/participant-${num}.jpg`,
+                `${num}.jpg`
             ];
             if (step < candidates.length) {
                 img.dataset.fallbackStep = String(step + 1);
@@ -2105,13 +2160,13 @@ fbq('track', 'PageView');
                     slide.style.transform = 'translate(-50%, -50%) scale(1)';
                     slide.style.zIndex = '30';
                     slide.style.opacity = '1';
-                    slide.style.filter = 'brightness(1) drop-shadow(0 18px 35px rgba(4, 18, 43, 0.22))';
+                    slide.style.filter = 'brightness(1) drop-shadow(0 18px 35px rgba(4, 30, 58, 0.22))';
                 } else if (diff === 1 || diff === -1) {
                     const offsetX = diff * (window.innerWidth < 640 ? 145 : 280);
                     slide.style.transform = `translate(calc(-50% + ${offsetX}px), -50%) scale(0.76)`;
                     slide.style.zIndex = '20';
                     slide.style.opacity = '0.65';
-                    slide.style.filter = 'brightness(0.85) drop-shadow(0 10px 20px rgba(4, 18, 43, 0.12))';
+                    slide.style.filter = 'brightness(0.85) drop-shadow(0 10px 20px rgba(4, 30, 58, 0.12))';
                 } else {
                     slide.style.transform = 'translate(-50%, -50%) scale(0.55)';
                     slide.style.zIndex = '10';
@@ -2125,9 +2180,9 @@ fbq('track', 'PageView');
 
             dots.forEach((dot, idx) => {
                 if (idx === currentSlide) {
-                    dot.className = 't-dot h-2.5 w-8 rounded-full bg-royal-500 transition-all duration-300';
+                    dot.className = 't-dot h-2.5 w-8 rounded-full bg-sky-500 transition-all duration-300';
                 } else {
-                    dot.className = 't-dot h-2.5 w-2.5 rounded-full bg-blue-200 hover:bg-royal-400 transition-all duration-300';
+                    dot.className = 't-dot h-2.5 w-2.5 rounded-full bg-sky-200 hover:bg-sky-400 transition-all duration-300';
                 }
             });
         }
@@ -2215,6 +2270,18 @@ fbq('track', 'PageView');
             regForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const fullName = document.getElementById('fullName').value.trim();
+                const goalValue = document.getElementById('goal').value;
+
+                // إرسال حدث التحويل Lead إلى Meta Pixel (23977642238519893)
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead', {
+                        content_name: 'Webinar - Life Engineering',
+                        content_category: goalValue,
+                        value: 0.00,
+                        currency: 'USD'
+                    });
+                }
+
                 const nameDisplay = document.getElementById('userNameDisplay');
                 if (nameDisplay) nameDisplay.textContent = fullName;
                 prepareRegistrationTicket(fullName);
